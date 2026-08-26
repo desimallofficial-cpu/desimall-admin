@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return Pickups - DesiMall Admin</title>
+<link rel="stylesheet" href="../css/rider.css">
+<style>
+:root{
+  --bg:#101720;
+  --panel:#19263a;
+  --panel2:#142033;
+  --border:#31445f;
+  --text:#fff;
+  --muted:#9fb0c4;
+  --orange:#ff6b00;
+  --green:#20c26b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif}
+.wrap{width:min(1450px,calc(100% - 28px));margin:28px auto}
+.hidden{display:none!important}
+
+.login{max-width:460px;margin:65px auto;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:24px}
+.login input{width:100%;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #42546e;background:var(--bg);color:#fff}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.topbar h1{margin:0;font-size:32px}
+.topbar p{margin:5px 0 0;color:#aab9cb}
+
+.return-panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.return-head,.return-row{
+  display:grid;
+  grid-template-columns:minmax(145px,1fr) minmax(190px,1.35fr) minmax(145px,1fr) minmax(130px,.9fr) minmax(150px,1fr) minmax(90px,.65fr) minmax(140px,.9fr);
+  gap:10px;
+  align-items:center;
+}
+.return-head{
+  padding:11px 14px;
+  background:#152238;
+  color:#9fb0c4;
+  font-size:12px;
+  font-weight:700;
+  border-bottom:1px solid var(--border);
+}
+.return-row{
+  padding:12px 14px;
+  border-bottom:1px solid #293a52;
+  min-height:74px;
+}
+.return-row:last-child{border-bottom:0}
+.cell{min-width:0}
+.main-id{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:block;margin-top:3px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reason{white-space:normal;line-height:1.25}
+.badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:999px;background:#23456a;color:#cfe8ff;font-size:11px;font-weight:800;white-space:nowrap}
+.badge.requested{background:#4a351c;color:#ffc47d}
+.badge.approved{background:#163c2a;color:#8cf2bb}
+.badge.pickup{background:#243b61;color:#b9dcff}
+.otp{font-size:20px;font-weight:900;letter-spacing:3px;color:#ff9b42}
+.otp-empty{color:#75869d;font-size:12px}
+.rider-select{width:100%;padding:9px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
+.actions{display:flex;gap:7px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.r-btn.compact{padding:9px 11px;font-size:12px;white-space:nowrap}
+.empty{padding:48px 20px;text-align:center;color:#a9b8cb}
+
+@media(max-width:1150px){
+  .return-head{display:none}
+  .return-row{
+    grid-template-columns:1fr 1fr;
+    gap:12px 18px;
+    align-items:start;
+  }
+  .cell::before{
+    content:attr(data-label);
+    display:block;
+    color:#7f92aa;
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .actions{justify-content:flex-start}
+}
+@media(max-width:620px){
+  .wrap{width:min(100% - 18px,1450px)}
+  .topbar{align-items:flex-start}
+  .topbar h1{font-size:26px}
+  .return-row{grid-template-columns:1fr}
+}
+</style>
+<link rel="stylesheet" href="../css/admin-professional.css">
+</head>
+<body>
+
+<section id="loginBox" class="login hidden">
+  <h1>Admin Return Pickup Login</h1>
+  <form id="loginForm">
+    <input id="identifier" placeholder="Admin email or mobile" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button class="r-btn">Login</button>
+  </form>
+  <div id="loginMessage"></div>
+</section>
+
+<main id="app" class="wrap hidden">
+  <header class="topbar">
+    <div>
+      <h1>Return Pickups</h1>
+      <p>Review, approve and assign returns from one compact list.</p>
+    </div>
+    <button class="r-btn secondary" id="refreshBtn">Refresh</button>
+  </header>
+
+  <section class="return-panel">
+    <div class="return-head">
+      <div>Return / Order</div>
+      <div>Customer / Item</div>
+      <div>Reason</div>
+      <div>Status</div>
+      <div>Rider</div>
+      <div>OTP</div>
+      <div style="text-align:right">Action</div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script src="../js/api.js"></script>
+<script>
+const AdminReturnPickup={
+  key:'desimall_admin_session',
+  otpCache:{},
+
+  session(){
+    try{return JSON.parse(localStorage.getItem(this.key))||{}}
+    catch(_){return{}}
+  },
+
+  esc(v){
+    return String(v??'').replace(/[&<>"']/g,c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  },
+
+  statusClass(status){
+    const s=String(status||'').toLowerCase();
+    if(s==='requested'||s==='seller accepted')return 'requested';
+    if(s==='approved')return 'approved';
+    if(s.includes('pickup')||s.includes('rider'))return 'pickup';
+    return '';
+  },
+
+  async init(){
+    const s=this.session();
+    if(!s.token&&!s.refreshToken){
+      loginBox.classList.remove('hidden');
+    }else{
+      app.classList.remove('hidden');
+      await this.load();
+    }
+
+    loginForm.onsubmit=e=>{
+      e.preventDefault();
+      this.login();
+    };
+    refreshBtn.onclick=()=>this.load();
+  },
+
+  async login(){
+    loginMessage.textContent='';
+    try{
+      const r=await DesiMallAPI.adminLogin({
+        Identifier:identifier.value.trim(),
+        Password:password.value
+      });
+
+      localStorage.setItem(this.key,JSON.stringify({
+        token:r.token,
+        refreshToken:r.refreshToken||r.session?.refresh_token||'',
+        expiresAt:r.expiresAt||r.session?.expires_at||null,
+        admin:r.admin
+      }));
+
+      loginBox.classList.add('hidden');
+      app.classList.remove('hidden');
+      await this.load();
+    }catch(error){
+      loginMessage.textContent=error?.message||'Admin login failed.';
+    }
+  },
+
+  async load(){
+    list.innerHTML='<div class="empty">Loading...</div>';
+
+    try{
+      const r=await DesiMallAPI.getAdminReturnPickups(this.session().token||'');
+      const riders=r.riders||[];
+      const rows=r.returns||[];
+
+      list.innerHTML=rows.length
+        ? rows.map(x=>this.row(x,riders)).join('')
+        : '<div class="empty">No new, approved or active return pickups.</div>';
+    }catch(error){
+      list.innerHTML=`<div class="empty">${this.esc(error?.message||'Could not load return pickups.')}</div>`;
+    }
+  },
+
+  row(x,riders){
+    const status=String(x.Status||'');
+    const otp=this.otpCache[x.ReturnID]||'';
+    const needsReview=['Requested','Seller Accepted'].includes(status);
+    const canAssign=status==='Approved';
+
+    const riderHtml=canAssign
+      ? `<select class="rider-select" id="rider-${this.esc(x.ReturnID)}">
+           ${riders.map(r=>`
+             <option value="${this.esc(r.RiderID)}">
+               ${this.esc(r.RiderName)}${r.VehicleNumber?` · ${this.esc(r.VehicleNumber)}`:''}
+             </option>
+           `).join('')}
+         </select>`
+      : `<span>${this.esc(x.AssignedRider?.RiderName || (needsReview?'Not assigned':'Assigned'))}</span>`;
+
+    const actionHtml=needsReview
+      ? `<button class="r-btn compact" onclick="AdminReturnPickup.approve('${this.esc(x.ReturnID)}')">Approve</button>`
+      : canAssign
+        ? `<button class="r-btn compact" onclick="AdminReturnPickup.assign('${this.esc(x.ReturnID)}')">Assign Rider</button>`
+        : `<span class="badge ${this.statusClass(status)}">${this.esc(status)}</span>`;
+
+    return `
+      <div class="return-row">
+        <div class="cell" data-label="Return / Order">
+          <div class="main-id">${this.esc(x.ReturnID)}</div>
+          <span class="sub">${this.esc(x.OrderID||'')} · ${this.esc(x.ProductName||'')} × ${Number(x.Qty||1)}</span>
+        </div>
+
+        <div class="cell" data-label="Customer / Item">
+          <div class="main-id">${this.esc(x.CustomerName||'Customer')}</div>
+          <span class="sub">${this.esc(x.CustomerMobile||'')} · ${this.esc(x.ProductName||'')}</span>
+        </div>
+
+        <div class="cell reason" data-label="Reason">
+          ${this.esc(x.Reason||'—')}
+        </div>
+
+        <div class="cell" data-label="Status">
+          <span class="badge ${this.statusClass(status)}">${this.esc(status)}</span>
+        </div>
+
+        <div class="cell" data-label="Rider">
+          ${riderHtml}
+        </div>
+
+        <div class="cell" data-label="OTP">
+          ${otp
+            ? `<span class="otp">${this.esc(otp)}</span>`
+            : `<span class="otp-empty">${status==='Pickup Assigned'?'Assigned':'—'}</span>`
+          }
+        </div>
+
+        <div class="cell actions" data-label="Action">
+          ${actionHtml}
+        </div>
+      </div>
+    `;
+  },
+
+  async approve(returnId){
+    try{
+      const r=await DesiMallAPI.approveAdminReturn(
+        returnId,
+        this.session().token||''
+      );
+      alert(r.message||'Return approved.');
+      await this.load();
+    }catch(error){
+      alert(error?.message||'Return approval failed.');
+    }
+  },
+
+  async assign(returnId){
+    const riderId=document.getElementById('rider-'+returnId)?.value;
+    if(!riderId)return alert('No active rider available.');
+
+    try{
+      const r=await DesiMallAPI.assignAdminReturnPickup(
+        returnId,
+        riderId,
+        this.session().token||''
+      );
+
+      if(r.CustomerPickupOTP){
+        this.otpCache[returnId]=String(r.CustomerPickupOTP);
+      }
+
+      alert(r.message||'Return pickup assigned.');
+      await this.load();
+    }catch(error){
+      alert(error?.message||'Return pickup assignment failed.');
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded',()=>AdminReturnPickup.init());
+</script>
+<script src="../js/admin-shell.js"></script>
+</body>
+</html>

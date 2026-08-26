@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seller Payouts - DesiMall Admin</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css">
+
+<style>
+:root{
+  --sp-bg:#0f151d;
+  --sp-panel:#172231;
+  --sp-panel2:#121c29;
+  --sp-border:#2b3b50;
+  --sp-muted:#93a4b8;
+  --sp-orange:#ff6b00;
+}
+.payout-summary{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+  margin:18px 0;
+}
+.payout-kpi{
+  min-height:112px;
+  padding:18px;
+  border:1px solid var(--sp-border);
+  border-radius:12px;
+  background:var(--sp-panel);
+}
+.payout-kpi.primary{
+  border-color:#9b4917;
+  background:linear-gradient(145deg,#1a293b,#2a231e);
+}
+.payout-kpi small{
+  display:block;
+  color:var(--sp-muted);
+  font-size:12px;
+  font-weight:650;
+}
+.payout-kpi strong{
+  display:block;
+  margin-top:14px;
+  font-size:28px;
+}
+.payout-kpi span{
+  display:block;
+  margin-top:7px;
+  color:#7f91a6;
+  font-size:11px;
+}
+.payout-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);
+  gap:14px;
+}
+.payout-panel{
+  border:1px solid var(--sp-border);
+  border-radius:12px;
+  background:var(--sp-panel);
+  overflow:hidden;
+}
+.payout-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:64px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--sp-border);
+}
+.payout-head h2{margin:0;font-size:17px}
+.payout-head p{
+  margin:4px 0 0;
+  color:var(--sp-muted);
+  font-size:11px;
+}
+.payout-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.payout-table th,
+.payout-table td{
+  padding:13px 14px;
+  text-align:left;
+  border-bottom:1px solid #26364a;
+  vertical-align:middle;
+}
+.payout-table th{
+  color:#8fa1b7;
+  font-size:10px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+.payout-table td{font-size:12px}
+.payout-table tbody tr:hover{background:#1a2a3d}
+.seller-main strong{font-size:13px}
+.seller-main span,
+.bank-line,
+.row-meta{
+  display:block;
+  margin-top:4px;
+  color:var(--sp-muted);
+  font-size:11px;
+}
+.money-main{font-size:15px;font-weight:800}
+.hold{
+  color:#ffbc55;
+}
+.returns{
+  color:#ff9e7f;
+}
+.ready{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 8px;
+  border-radius:999px;
+  background:#173c29;
+  color:#69df97;
+  font-size:10px;
+  font-weight:800;
+}
+.account-missing{
+  color:#ffb187;
+  font-size:11px;
+}
+.empty-state{
+  min-height:280px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:26px;
+  text-align:center;
+  color:var(--sp-muted);
+}
+.empty-state i{font-size:26px;color:var(--sp-orange)}
+.empty-state strong{color:#fff}
+.history-list{
+  max-height:560px;
+  overflow:auto;
+}
+.history-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  padding:14px 16px;
+  border-bottom:1px solid #26364a;
+}
+.history-item:last-child{border-bottom:0}
+.history-item strong{font-size:13px}
+.history-item span{
+  display:block;
+  margin-top:4px;
+  color:var(--sp-muted);
+  font-size:11px;
+}
+.history-amount{
+  font-size:14px;
+  font-weight:800;
+  color:#63dc91;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:5000;
+  padding:18px;
+  background:rgba(0,0,0,.72);
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(560px,100%);
+  max-height:92vh;
+  overflow:auto;
+  padding:22px;
+  border:1px solid #354960;
+  border-radius:16px;
+  background:#19263a;
+}
+.modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:16px;
+}
+.modal-top h2{margin:0;font-size:21px}
+.modal-top p{margin:5px 0 0;color:var(--sp-muted);font-size:12px}
+.close-btn{
+  width:38px;height:38px;border:0;border-radius:9px;
+  background:#29415f;color:#fff;cursor:pointer;
+}
+.pay-review{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:14px 0;
+}
+.pay-review>div{
+  padding:12px;
+  border:1px solid #30435a;
+  border-radius:10px;
+  background:#121d2b;
+}
+.pay-review small{
+  display:block;
+  color:var(--sp-muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
+.pay-review strong{font-size:13px}
+.full{grid-column:1/-1}
+.pay-form label{
+  display:block;
+  margin:13px 0 5px;
+  font-size:11px;
+  font-weight:700;
+}
+.pay-form input,
+.pay-form select,
+.pay-form textarea{
+  width:100%;
+  box-sizing:border-box;
+  padding:11px 12px;
+  border:1px solid #40546d;
+  border-radius:9px;
+  background:#101925;
+  color:#fff;
+}
+.pay-form textarea{min-height:84px}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:17px;
+}
+@media(max-width:1100px){
+  .payout-summary{grid-template-columns:repeat(2,1fr)}
+  .payout-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .payout-summary{grid-template-columns:1fr}
+  .pay-review{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+<link rel="stylesheet" href="../css/admin-professional.css">
+</head>
+
+<body data-page="seller-payouts">
+<div class="admin-shell">
+  <aside class="admin-side">
+    <a class="admin-brand" href="index.html"><i class="fa-solid fa-store"></i> Desi<span>Mall</span></a>
+    <nav class="admin-nav">
+      <a href="index.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+      <a href="orders.html"><i class="fa-solid fa-box"></i>Orders</a>
+      <a href="dispatch.html"><i class="fa-solid fa-truck-fast"></i>Dispatch</a>
+      <a href="returns.html"><i class="fa-solid fa-rotate-left"></i>Return Management</a>
+      <a href="inventory.html"><i class="fa-solid fa-warehouse"></i>Inventory</a>
+      <a href="products.html"><i class="fa-solid fa-box-open"></i>Product Management</a>
+      <a href="seller-management.html"><i class="fa-solid fa-shop"></i>Seller Management</a>
+      <a href="rider-management.html"><i class="fa-solid fa-motorcycle"></i>Rider Management</a>
+      <a href="tez-management.html"><i class="fa-solid fa-bolt"></i>Tez Management</a><a href="marketplace-settings.html"><i class="fa-solid fa-sliders"></i>Marketplace Settings</a>
+      <a href="finance.html"><i class="fa-solid fa-indian-rupee-sign"></i>Finance</a>
+      <a class="active" href="seller-payouts.html"><i class="fa-solid fa-building-columns"></i>Seller Payouts</a>
+      <a href="support.html"><i class="fa-solid fa-headset"></i>Seller Support</a>
+      <a href="../pages/notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a>
+    </nav>
+    <div class="admin-side-foot">Founder &amp; Developed by Suraj Kumar</div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-head">
+      <div>
+        <h1>Seller Payouts</h1>
+        <p>Pay only the seller balance that is financially eligible and currently pending.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="a-btn" href="finance.html"><i class="fa-solid fa-arrow-left"></i> Finance</a>
+        <button class="a-btn primary" id="refreshSellerPayouts"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+    </header>
+
+    <section class="payout-summary">
+      <article class="payout-kpi primary">
+        <small>Total Pending Payout</small>
+        <strong id="spPendingTotal">₹0</strong>
+        <span>Ready for seller payment</span>
+      </article>
+      <article class="payout-kpi">
+        <small>Sellers Awaiting Payout</small>
+        <strong id="spPendingSellers">0</strong>
+        <span>Active sellers with payable balance</span>
+      </article>
+      <article class="payout-kpi">
+        <small>Total Paid</small>
+        <strong id="spPaidTotal">₹0</strong>
+        <span>Recorded seller payouts</span>
+      </article>
+      <article class="payout-kpi">
+        <small>COD On Hold</small>
+        <strong id="spCODHold">₹0</strong>
+        <span>Not payable until COD is deposited</span>
+      </article>
+    </section>
+
+    <section class="payout-layout">
+      <article class="payout-panel">
+        <div class="payout-head">
+          <div>
+            <h2>Pending Seller Payouts</h2>
+            <p>Payable balance already accounts for eligible sales, returns and previous payouts.</p>
+          </div>
+        </div>
+
+        <div style="overflow:auto">
+          <table class="payout-table">
+            <thead>
+              <tr>
+                <th>Seller</th>
+                <th>Payment Account</th>
+                <th>Account Position</th>
+                <th>Payable</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="sellerPayoutRows">
+              <tr><td colspan="5" class="empty-state">Loading seller payouts…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="payout-panel">
+        <div class="payout-head">
+          <div>
+            <h2>Payout History</h2>
+            <p>Completed payments with transaction references.</p>
+          </div>
+        </div>
+        <div id="sellerPayoutHistory" class="history-list">
+          <div class="empty-state">
+            <i class="fa-solid fa-receipt"></i>
+            <strong>No payout history</strong>
+            <span>Completed seller payments will appear here.</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="sellerPayModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div>
+        <h2>Pay Seller</h2>
+        <p id="sellerPaySubtitle">Verify seller account details before recording payment.</p>
+      </div>
+      <button class="close-btn" id="closeSellerPay">×</button>
+    </div>
+
+    <div class="pay-review">
+      <div>
+        <small>Seller</small>
+        <strong id="paySellerName">—</strong>
+      </div>
+      <div>
+        <small>Amount</small>
+        <strong id="paySellerAmount">₹0</strong>
+      </div>
+      <div class="full">
+        <small>Payment Account</small>
+        <strong id="paySellerAccount">—</strong>
+      </div>
+      <div>
+        <small>COD Hold</small>
+        <strong id="paySellerCOD">₹0</strong>
+      </div>
+      <div>
+        <small>Return Adjustments</small>
+        <strong id="paySellerReturns">₹0</strong>
+      </div>
+    </div>
+
+    <form class="pay-form" id="sellerPayForm">
+      <input type="hidden" id="paySellerId">
+
+      <label>Payment Method</label>
+      <select id="paySellerMode" required>
+        <option value="">Select method</option>
+        <option>UPI</option>
+        <option>Bank Transfer</option>
+        <option>IMPS</option>
+        <option>NEFT</option>
+        <option>RTGS</option>
+        <option>Cash</option>
+      </select>
+
+      <label>Transaction Reference</label>
+      <input id="paySellerReference" required placeholder="UTR / UPI transaction ID / receipt number">
+
+      <label>Admin Note (optional)</label>
+      <textarea id="paySellerNote" placeholder="Payment note"></textarea>
+
+      <div class="modal-actions">
+        <button class="a-btn" type="button" id="cancelSellerPay">Cancel</button>
+        <button class="a-btn primary" type="submit" id="confirmSellerPay">
+          <i class="fa-solid fa-check"></i> Confirm Payout
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="admin-toast" id="sellerPayoutToast"></div>
+
+<script src="../js/api.js?v=0.29.3"></script>
+<script src="../js/admin-seller-payouts.js?v=0.29.3"></script>
+<script src="../js/admin-shell.js"></script>
+</body>
+</html>

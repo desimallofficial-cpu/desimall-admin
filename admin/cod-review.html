@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COD Review - DesiMall Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css">
+<style>
+:root{--bg:#0f151d;--panel:#172231;--panel2:#121c29;--border:#2b3b50;--muted:#93a4b8;--orange:#ff6b00}
+html{font-size:14px}
+body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif!important;font-size:14px;line-height:1.45}
+.admin-main{padding:0!important}
+.admin-page-content{max-width:1320px;margin:0 auto;padding:28px 30px 40px!important}
+.admin-side{font-size:13px!important}
+.admin-brand{font-size:22px!important}
+.admin-nav-group{font-size:10px!important;letter-spacing:1.2px!important}
+.admin-nav a{font-size:13px!important;min-height:42px!important;padding:0 12px!important}
+.admin-nav a i{font-size:14px!important;width:20px!important}
+.admin-side-foot{font-size:10px!important;line-height:1.35!important}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.review-head h1{margin:0;font-size:27px;line-height:1.15;font-weight:800}.review-head p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.btn{border:1px solid #355071;border-radius:9px;background:#223753;color:#fff;padding:9px 13px;font-size:12px;font-weight:750;cursor:pointer}
+.btn.primary{background:var(--orange);border-color:var(--orange)}.btn.danger{background:#672f2d;border-color:#9b4945}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.kpi{min-height:82px;padding:14px 16px;border:1px solid var(--border);border-radius:11px;background:var(--panel)}
+.kpi small{color:var(--muted);font-size:11px}.kpi strong{display:block;margin-top:8px;font-size:24px;line-height:1.1}
+.panel{margin-top:14px;border:1px solid var(--border);border-radius:11px;background:var(--panel);overflow:hidden}
+.panel-head{padding:13px 15px;border-bottom:1px solid var(--border)}.panel-head h2{margin:0;font-size:16px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:10.5px}
+.review-card{padding:14px 15px;border-bottom:1px solid #27384f}.review-card:last-child{border-bottom:0}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.order-code{font-size:16px;font-weight:800}.shop{margin-top:3px;color:var(--muted);font-size:11px}
+.badge{display:inline-flex;padding:4px 7px;border-radius:999px;background:#3d2b1d;color:#ffc078;font-size:9px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:11px}.cell{padding:9px 10px;border:1px solid #304158;border-radius:8px;background:var(--panel2)}
+.cell small{display:block;color:var(--muted);font-size:9px}.cell strong{display:block;margin-top:4px;font-size:12px}
+.reason{margin-top:10px;padding:9px 10px;border:1px solid #604828;border-radius:8px;background:#2a2419;color:#ffd99a;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.history-row{display:grid;grid-template-columns:1fr .8fr .8fr 1.6fr .9fr;gap:10px;padding:11px 14px;border-bottom:1px solid #27384f;font-size:11px}
+.history-row.header{color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:800}
+.empty{padding:30px 18px;text-align:center;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.75);z-index:5000}.modal.show{display:flex}
+.modal-card{width:min(620px,100%);padding:21px;border:1px solid #40536c;border-radius:15px;background:#182537}
+.modal-card h2{margin:0}.modal-card p{color:var(--muted);font-size:12px;line-height:1.5}
+.modal-card label{display:block;margin:13px 0 5px;font-size:11px;font-weight:700}.modal-card textarea,.modal-card input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #40536c;border-radius:9px;background:#101925;color:#fff}
+.modal-card textarea{min-height:95px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.notice{margin-top:13px;padding:11px;border:1px solid #654721;border-radius:9px;background:#292116;color:#ffd191;font-size:11px;line-height:1.5}
+@media(max-width:1100px){.admin-page-content{padding:22px 20px 34px!important}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  html{font-size:13px}
+  .admin-page-content{padding:16px 12px 28px!important}
+  .review-head{align-items:flex-start}
+  .review-head h1{font-size:23px}
+  .kpis,.grid{grid-template-columns:1fr}
+  .history-row{grid-template-columns:1fr}
+  .history-row.header{display:none}
+}
+</style>
+</head>
+<body>
+<main class="admin-page-content">
+  <div class="review-head">
+    <div>
+      <h1>COD Review</h1>
+      <p>Resolve blocked legacy/inconsistent COD orders with a permanent audit trail.</p>
+    </div>
+    <button class="btn" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+  </div>
+
+  <section class="kpis">
+    <article class="kpi"><small>Orders Requiring Review</small><strong id="kpiOrders">0</strong></article>
+    <article class="kpi"><small>Blocked Seller Amount</small><strong id="kpiSeller">₹0</strong></article>
+    <article class="kpi"><small>Recorded COD Collection</small><strong id="kpiCollected">₹0</strong></article>
+  </section>
+
+  <div id="syncBanner" style="display:none;margin:10px 0 0;padding:10px 12px;border:1px solid #2b6745;border-radius:9px;background:#112b20;color:#b9f3cf;font-size:11px"></div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <a class="btn" href="cod.html"><i class="fa-solid fa-money-bill-transfer"></i> COD Reconciliation</a>
+    <a class="btn" href="seller-payouts.html"><i class="fa-solid fa-building-columns"></i> Seller Payouts</a>
+    <a class="btn" href="finance.html"><i class="fa-solid fa-chart-line"></i> Finance</a>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Open COD Review</h2>
+      <p>Choose the resolution only after checking the original order/delivery/cash evidence.</p>
+    </div>
+    <div id="reviewList"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Resolution History</h2>
+      <p>Every admin resolution remains recorded after refresh/login.</p>
+    </div>
+    <div id="historyList"><div class="empty">Loading…</div></div>
+  </section>
+</main>
+
+<div class="modal" id="resolveModal">
+  <div class="modal-card">
+    <h2 id="modalTitle">Resolve COD Review</h2>
+    <p id="modalText"></p>
+    <div id="amountWrap" style="display:none">
+      <label>Cash received / reconciled amount</label>
+      <input id="receivedAmount" type="number" step="0.01" min="0">
+    </div>
+    <label>Admin note / reason *</label>
+    <textarea id="resolutionNote" placeholder="Write what was verified and why this action is correct."></textarea>
+    <div class="notice" id="modalNotice"></div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelBtn">Cancel</button>
+      <button class="btn primary" id="confirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/api.js?v=0.29.3"></script>
+<script>
+const CODReviewAdmin={
+  key:'desimall_admin_session',
+  current:null,
+  action:'',
+  session(){try{return JSON.parse(localStorage.getItem(this.key)||'null')||{}}catch(_){return{}}},
+  token(){return this.session().token||''},
+  money(v){return '₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2})},
+  esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
+  date(v){const d=new Date(v||0);return Number.isNaN(d.getTime())?'—':d.toLocaleString('en-IN')},
+
+  async init(){
+    if(!this.token()){
+      location.href='index.html';
+      return;
+    }
+    refreshBtn.onclick=()=>this.load();
+    cancelBtn.onclick=()=>this.close();
+    confirmBtn.onclick=()=>this.submit();
+    resolveModal.onclick=e=>{if(e.target===resolveModal)this.close()};
+    await this.load();
+  },
+
+  async load(){
+    reviewList.innerHTML='<div class="empty">Loading COD review…</div>';
+    historyList.innerHTML='<div class="empty">Loading history…</div>';
+
+    try{
+      const r=await DesiMallAPI.getAdminCODReview(this.token());
+      if(!r?.success)throw new Error(r?.message||'Could not load COD review.');
+
+      const s=r.summary||{};
+      kpiOrders.textContent=Number(s.ReviewOrders||0);
+      kpiSeller.textContent=this.money(s.ReviewSellerReceivable);
+      kpiCollected.textContent=this.money(s.CollectedAmount);
+
+      this.renderRows(r.rows||[]);
+      this.renderHistory(r.history||[]);
+    }catch(error){
+      reviewList.innerHTML=`<div class="empty">${this.esc(error?.message||'Could not load COD review.')}</div>`;
+      historyList.innerHTML='<div class="empty">History unavailable.</div>';
+    }
+  },
+
+  renderRows(rows){
+    reviewList.innerHTML=rows.length?rows.map((x,i)=>`
+      <article class="review-card">
+        <div class="card-top">
+          <div>
+            <div class="order-code">${this.esc(x.OrderID||'')}</div>
+            <div class="shop">${this.esc(x.ShopName||'')} · ${this.esc(x.SellerCode||'')}</div>
+          </div>
+          <span class="badge">COD REVIEW</span>
+        </div>
+        <div class="grid">
+          <div class="cell"><small>Order Total</small><strong>${this.money(x.OrderTotal)}</strong></div>
+          <div class="cell"><small>Seller Amount</small><strong>${this.money(x.SellerReceivable)}</strong></div>
+          <div class="cell"><small>COD Collected</small><strong>${this.money(x.CODCollected)}</strong></div>
+          <div class="cell"><small>COD Deposited</small><strong>${this.money(x.CODDeposited)}</strong></div>
+          <div class="cell"><small>Parent Order</small><strong>${this.esc(x.OrderStatus||'—')}</strong></div>
+          <div class="cell"><small>COD Status</small><strong>${this.esc(x.CODStatus||'—')}</strong></div>
+        </div>
+        <div class="reason"><strong>Why blocked:</strong> ${this.esc(x.ReviewReason||'Legacy/inconsistent COD state')}</div>
+        <div class="actions">
+          <button class="btn" onclick="CODReviewAdmin.open(${i},'confirm_delivery')">Delivered → COD Hold</button>
+          <button class="btn primary" onclick="CODReviewAdmin.open(${i},'confirm_and_reconcile')">Delivered + COD Received</button>
+          <button class="btn danger" onclick="CODReviewAdmin.open(${i},'close_invalid')">Close Invalid Record</button>
+        </div>
+      </article>
+    `).join(''):'<div class="empty"><i class="fa-solid fa-circle-check"></i><br><br>No COD review is pending.</div>';
+
+    this.rows=rows;
+  },
+
+  renderHistory(rows){
+    if(!rows.length){
+      historyList.innerHTML='<div class="empty">No COD review history yet.</div>';
+      return;
+    }
+    historyList.innerHTML=`
+      <div class="history-row header"><div>Order</div><div>Action</div><div>Amount</div><div>Note</div><div>Date</div></div>
+      ${rows.map(x=>`
+        <div class="history-row">
+          <div><strong>${this.esc(x.OrderID||'')}</strong></div>
+          <div>${this.esc(String(x.Action||'').replaceAll('_',' '))}</div>
+          <div>${this.money(x.Amount)}</div>
+          <div>${this.esc(x.Note||'')}</div>
+          <div>${this.date(x.CreatedAt)}</div>
+        </div>`).join('')}`;
+  },
+
+  open(index,action){
+    const row=this.rows?.[index];
+    if(!row)return;
+    this.current=row;
+    this.action=action;
+    resolutionNote.value='';
+    receivedAmount.value=Number(row.CODCollected||0).toFixed(2);
+
+    const map={
+      confirm_delivery:[
+        'Confirm delivery only',
+        'This changes the parent order to Delivered. COD cash will remain pending in live COD Hold until normal COD Reconciliation is completed.',
+        'No seller payout will be released by this action.'
+      ],
+      confirm_and_reconcile:[
+        'Confirm delivery + COD received',
+        'Use this only if the order was truly delivered AND the full recorded COD cash was actually received/reconciled by DesiMall.',
+        'This can make the seller amount financially eligible for payout. The received amount must exactly match recorded COD collection.'
+      ],
+      close_invalid:[
+        'Close invalid legacy record',
+        'Use this if the old COD collection/order state is invalid and must never become seller payable.',
+        'Original monetary fields are preserved. The closure is recorded in audit history and the record is excluded from payout.'
+      ]
+    };
+    const m=map[action];
+    modalTitle.textContent=`${m[0]} · ${row.OrderID}`;
+    modalText.textContent=m[1];
+    modalNotice.textContent=m[2];
+    amountWrap.style.display=action==='confirm_and_reconcile'?'block':'none';
+    confirmBtn.className=action==='close_invalid'?'btn danger':'btn primary';
+    resolveModal.classList.add('show');
+  },
+
+  close(){
+    resolveModal.classList.remove('show');
+    this.current=null;this.action='';
+  },
+
+  async submit(){
+    if(!this.current||!this.action)return;
+    const note=resolutionNote.value.trim();
+    if(note.length<5){alert('Please enter a clear admin note/reason.');return;}
+
+    const payload={Action:this.action,Note:note};
+    if(this.action==='confirm_and_reconcile'){
+      payload.ReceivedAmount=Number(receivedAmount.value||0);
+    }
+
+    const warning=this.action==='confirm_and_reconcile'
+      ? 'This confirms delivery AND actual COD cash receipt. Continue?'
+      : this.action==='close_invalid'
+        ? 'This permanently closes this legacy record from seller settlement. Continue?'
+        : 'Confirm this order was actually delivered?';
+
+    if(!confirm(warning))return;
+
+    confirmBtn.disabled=true;
+    try{
+      const r=await DesiMallAPI.resolveAdminCODReview(
+        this.current.OrderID,
+        payload,
+        this.token()
+      );
+      if(!r?.success)throw new Error(r?.message||'Resolution failed.');
+      const sync=(r.SettlementSync||[])[0]||null;
+      if(sync){
+        syncBanner.style.display='block';
+        syncBanner.innerHTML=
+          `<strong>Settlement sync complete · ${this.esc(r.OrderID||'')}</strong>
+           &nbsp; Available payout ${this.money(sync.PendingPayout)}
+           · COD hold ${this.money(sync.CODOnHold)}
+           · COD review ${this.money(sync.CODReview)}
+           · Paid ${this.money(sync.TotalPaid)}`;
+      }
+      this.close();
+      await this.load();
+    }catch(error){
+      alert(error?.message||'Resolution failed.');
+    }finally{
+      confirmBtn.disabled=false;
+    }
+  }
+};
+document.addEventListener('DOMContentLoaded',()=>CODReviewAdmin.init());
+</script>
+<script src="../js/admin-shell.js?v=0.29.3"></script>
+</body>
+</html>

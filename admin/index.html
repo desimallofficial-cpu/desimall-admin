@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Center - DesiMall</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css">
+<link rel="stylesheet" href="../css/admin-professional.css">
+
+<style>
+.admin-kpis{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+.admin-kpi{
+  min-height:114px;
+  padding:18px;
+  border:1px solid #2b3b50;
+  border-radius:12px;
+  background:#172231;
+}
+.admin-kpi .top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.admin-kpi small{
+  color:#92a4b9;
+  font-size:11px;
+  font-weight:700;
+}
+.admin-kpi i{color:#ff7520}
+.admin-kpi strong{
+  display:block;
+  margin-top:15px;
+  font-size:28px;
+}
+.admin-kpi span{
+  display:block;
+  margin-top:7px;
+  color:#73879e;
+  font-size:10px;
+}
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+.module-card{
+  min-height:104px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px;
+  border:1px solid #2b3b50;
+  border-radius:12px;
+  background:#141f2d;
+  color:#fff;
+  text-decoration:none;
+  transition:.15s ease;
+}
+.module-card:hover{
+  transform:translateY(-2px);
+  border-color:#87502f;
+  background:#192638;
+}
+.module-icon{
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#2c251f;
+  color:#ff7b1a;
+}
+.module-card strong{display:block;font-size:13px}
+.module-card span{
+  display:block;
+  margin-top:4px;
+  color:#8799ad;
+  font-size:10px;
+  line-height:1.4;
+}
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(330px,.7fr);
+  gap:14px;
+}
+.dashboard-panel{
+  border:1px solid #2b3b50;
+  border-radius:12px;
+  background:#172231;
+  overflow:hidden;
+}
+.dashboard-panel-head{
+  min-height:62px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 16px;
+  border-bottom:1px solid #2b3b50;
+}
+.dashboard-panel-head h2{margin:0;font-size:17px}
+.dashboard-panel-head span{color:#8da0b6;font-size:10px}
+.dashboard-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.dashboard-table th,.dashboard-table td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid #26364a;
+  font-size:11px;
+}
+.dashboard-table th{
+  color:#8ea0b5;
+  font-size:9px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+.alert-list{padding:4px 0}
+.alert-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 16px;
+  border-bottom:1px solid #26364a;
+}
+.alert-row:last-child{border-bottom:0}
+.alert-row strong{font-size:12px}
+.alert-row span{
+  display:block;
+  margin-top:4px;
+  color:#8fa1b5;
+  font-size:10px;
+}
+.stock{
+  flex:0 0 auto;
+  height:28px;
+  padding:0 9px;
+  display:flex!important;
+  align-items:center;
+  border-radius:999px;
+  background:#49301d;
+  color:#ffb36c!important;
+  font-weight:800;
+}
+.dashboard-empty{
+  padding:42px 18px;
+  text-align:center;
+  color:#8396ab;
+  font-size:11px;
+}
+@media(max-width:1150px){
+  .admin-kpis,.module-grid{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .admin-kpis,.module-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body data-page="dashboard">
+<div class="admin-shell">
+  <aside class="admin-side"></aside>
+
+  <main class="admin-main">
+    <header class="admin-head">
+      <div>
+        <h1>Admin Center</h1>
+        <p>Run orders, catalog, partners, returns and payouts from one workspace.</p>
+      </div>
+
+      <div class="admin-actions">
+        <button class="a-btn" id="refreshAdminDashboard">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+        <a class="a-btn primary" href="../index.html" target="_blank" rel="noopener">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Customer Store
+        </a>
+      </div>
+    </header>
+
+    <section class="admin-kpis">
+      <article class="admin-kpi">
+        <div class="top"><small>Total Orders</small><i class="fa-solid fa-box"></i></div>
+        <strong id="dashOrders">0</strong>
+        <span>All marketplace orders</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Gross Sales</small><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <strong id="dashSales">₹0</strong>
+        <span>Non-cancelled order value</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Active Sellers</small><i class="fa-solid fa-shop"></i></div>
+        <strong id="dashSellers">0</strong>
+        <span id="dashSellerMeta">0 total sellers</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Active Riders</small><i class="fa-solid fa-motorcycle"></i></div>
+        <strong id="dashRiders">0</strong>
+        <span id="dashRiderMeta">0 total riders</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Customers</small><i class="fa-solid fa-users"></i></div>
+        <strong id="dashCustomers">0</strong>
+        <span>Registered customers</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Products</small><i class="fa-solid fa-box-open"></i></div>
+        <strong id="dashProducts">0</strong>
+        <span>Marketplace catalog</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Returns</small><i class="fa-solid fa-rotate-left"></i></div>
+        <strong id="dashReturns">0</strong>
+        <span>All return requests</span>
+      </article>
+
+      <article class="admin-kpi">
+        <div class="top"><small>Seller Payouts Paid</small><i class="fa-solid fa-building-columns"></i></div>
+        <strong id="dashSellerPaid">₹0</strong>
+        <span>Recorded seller payouts</span>
+      </article>
+    </section>
+
+    <section class="module-grid">
+      <a class="module-card" href="orders.html">
+        <span class="module-icon"><i class="fa-solid fa-box"></i></span>
+        <div><strong>Orders</strong><span>Review and manage customer orders.</span></div>
+      </a>
+
+      <a class="module-card" href="dispatch.html">
+        <span class="module-icon"><i class="fa-solid fa-truck-fast"></i></span>
+        <div><strong>Dispatch</strong><span>Assign riders and control delivery flow.</span></div>
+      </a>
+
+      <a class="module-card" href="seller-management.html">
+        <span class="module-icon"><i class="fa-solid fa-shop"></i></span>
+        <div><strong>Seller Management</strong><span>KYC, access and seller verification.</span></div>
+      </a>
+
+      <a class="module-card" href="rider-management.html">
+        <span class="module-icon"><i class="fa-solid fa-motorcycle"></i></span>
+        <div><strong>Rider Management</strong><span>Rider account and operational control.</span></div>
+      </a>
+
+      <a class="module-card" href="products.html">
+        <span class="module-icon"><i class="fa-solid fa-box-open"></i></span>
+        <div><strong>Products</strong><span>Catalog review and product management.</span></div>
+      </a>
+
+      <a class="module-card" href="returns.html">
+        <span class="module-icon"><i class="fa-solid fa-rotate-left"></i></span>
+        <div><strong>Returns</strong><span>Review return requests and workflow.</span></div>
+      </a>
+
+      <a class="module-card" href="seller-payouts.html">
+        <span class="module-icon"><i class="fa-solid fa-building-columns"></i></span>
+        <div><strong>Seller Payouts</strong><span>Pay financially eligible seller balance.</span></div>
+      </a>
+
+      <a class="module-card" href="finance.html">
+        <span class="module-icon"><i class="fa-solid fa-chart-pie"></i></span>
+        <div><strong>Finance</strong><span>Marketplace income, expenses and accounting.</span></div>
+      </a>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="dashboard-panel">
+        <div class="dashboard-panel-head">
+          <div>
+            <h2>Recent Orders</h2>
+            <span>Latest marketplace activity</span>
+          </div>
+          <a class="a-btn small" href="orders.html">View Orders</a>
+        </div>
+
+        <div style="overflow:auto">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="dashRecentOrders">
+              <tr><td colspan="5" class="dashboard-empty">Loading orders…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="dashboard-panel">
+        <div class="dashboard-panel-head">
+          <div>
+            <h2>Inventory Alerts</h2>
+            <span>Low and out-of-stock products</span>
+          </div>
+          <a class="a-btn small" href="inventory.html">Inventory</a>
+        </div>
+
+        <div id="dashInventoryAlerts" class="alert-list">
+          <div class="dashboard-empty">Loading inventory…</div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="toast-admin" id="adminToast"></div>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin-overview.js"></script>
+<script src="../js/admin-shell.js"></script>
+</body>
+</html>

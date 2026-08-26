@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COD Reconciliation - DesiMall</title>
+<link rel="stylesheet" href="../css/rider.css">
+<style>
+body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-serif}.wrap{width:min(1100px,calc(100% - 30px));margin:35px auto}
+.hidden{display:none!important}.login{max-width:450px;margin:60px auto;background:#19263a;border:1px solid #31445f;border-radius:18px;padding:24px}
+.login input{width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
+.cod-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #27384f}
+.cod-row small{display:block;color:#9fb0c4;margin-top:4px}@media(max-width:800px){.cod-row{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="../css/admin-professional.css">
+</head>
+<body>
+<section id="loginBox" class="login hidden"><h1>Admin COD Login</h1><form id="loginForm">
+<input id="identifier" placeholder="Admin email or mobile" required><input id="password" type="password" placeholder="Password" required>
+<button class="r-btn">Login</button></form><div id="loginMessage"></div></section>
+<main id="app" class="wrap hidden">
+<header class="r-head"><div><h1>COD Reconciliation</h1><p>Mark COD received only after cash is actually received from the rider.</p></div>
+<button class="r-btn secondary" id="refreshBtn">Refresh</button></header>
+<section class="r-stats" style="grid-template-columns:1fr"><article class="r-stat"><span>Total COD To Receive</span><strong id="totalOutstanding">₹0</strong></article></section>
+<section class="r-panel"><div id="list"></div></section></main>
+<script src="../js/api.js"></script>
+<script>
+const CODAdmin={
+key:'desimall_admin_session',
+session(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(_){return{}}},
+money(v){return '₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2})},
+esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
+async init(){
+ const s=this.session();
+ if(!s.token&&!s.refreshToken){loginBox.classList.remove('hidden')}else{app.classList.remove('hidden');await this.load()}
+ loginForm.onsubmit=e=>{e.preventDefault();this.login()};refreshBtn.onclick=()=>this.load()
+},
+async login(){
+ loginMessage.textContent='';
+ try{
+  const r=await DesiMallAPI.adminLogin({Identifier:identifier.value.trim(),Password:password.value});
+  localStorage.setItem(this.key,JSON.stringify({token:r.token,refreshToken:r.refreshToken||r.session?.refresh_token||'',expiresAt:r.expiresAt||r.session?.expires_at||null,admin:r.admin}));
+  loginBox.classList.add('hidden');app.classList.remove('hidden');await this.load()
+ }catch(error){loginMessage.textContent=error?.message||'Login failed.'}
+},
+async load(){
+ list.innerHTML='<div class="r-empty">Loading...</div>';
+ try{
+  const r=await DesiMallAPI.getAdminCOD(this.session().token||'');
+  totalOutstanding.textContent=this.money(r.totalOutstanding);
+  const rows=(r.orders||[]).filter(x=>Number(x.CODOutstanding||0)>0);
+  list.innerHTML=rows.length?rows.map(x=>`
+   <div class="cod-row">
+    <div><b>${this.esc(x.OrderID)}</b><small>${this.esc(x.RiderName)} · ${this.esc(x.RiderCode)}</small></div>
+    <div><span>Collected</span><small>${this.money(x.CODCollected)}</small></div>
+    <div><span>Deposited</span><small>${this.money(x.CODDeposited)}</small></div>
+    <div><span>To Receive</span><small>${this.money(x.CODOutstanding)}</small></div>
+    <button class="r-btn" onclick="CODAdmin.receive('${this.esc(x.OrderID)}')">COD Received</button>
+   </div>`).join(''):'<div class="r-empty">No COD is pending from riders.</div>'
+ }catch(error){list.innerHTML=`<div class="r-empty">${this.esc(error?.message||'Could not load COD.')}</div>`}
+},
+async receive(orderId){
+ if(!confirm(`Confirm cash received for ${orderId}?`))return;
+ try{const r=await DesiMallAPI.markCODReceived(orderId,this.session().token||'');alert(r.message||'COD received.');await this.load()}
+ catch(error){alert(error?.message||'COD update failed.')}
+}
+};
+document.addEventListener('DOMContentLoaded',()=>CODAdmin.init());
+</script>
+<script src="../js/admin-shell.js"></script>
+</body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return Inspection & Refund - DesiMall Admin</title>
+<link rel="stylesheet" href="../css/rider.css">
+<style>
+body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-serif}.wrap{width:min(1400px,calc(100% - 28px));margin:28px auto}.hidden{display:none!important}
+.login{max-width:460px;margin:65px auto;background:#19263a;border:1px solid #31445f;border-radius:18px;padding:24px}.login input{width:100%;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.top h1{margin:0}.top p{color:#9fb0c4;margin:5px 0 0}
+.panel{background:#19263a;border:1px solid #31445f;border-radius:16px;overflow:hidden}.head,.row{display:grid;grid-template-columns:1fr 1.25fr 1fr .8fr .8fr 1fr;gap:10px;align-items:center}.head{padding:11px 14px;background:#152238;color:#9fb0c4;font-size:12px;font-weight:700}.row{padding:13px 14px;border-top:1px solid #293a52}.main{font-weight:800}.sub{display:block;color:#9fb0c4;font-size:12px;margin-top:3px}.badge{display:inline-flex;padding:6px 9px;border-radius:999px;background:#23456a;color:#cfe8ff;font-size:11px;font-weight:800}.proofs a{color:#ffad66;margin-right:7px;text-decoration:none;font-size:12px}.actions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:9px 11px;font-weight:800;cursor:pointer}.pass,.refund{background:#14ad58;color:#fff}.fail{background:#b33a3a;color:#fff}.secondary{background:#29415f;color:#fff}.empty{padding:45px;text-align:center;color:#9fb0c4}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:5000}.modal.show{display:flex}.card{width:min(500px,100%);background:#19263a;border:1px solid #31445f;border-radius:18px;padding:22px}.card h2{margin-top:0}.card label{display:block;margin:12px 0 5px;font-size:12px;font-weight:700}.card textarea,.card input,.card select{width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}.card textarea{min-height:90px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+@media(max-width:1000px){.head{display:none}.row{grid-template-columns:1fr 1fr}.actions{justify-content:flex-start}}@media(max-width:620px){.row{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../css/admin-professional.css">
+</head>
+<body>
+<section id="loginBox" class="login hidden"><h1>Admin Login</h1><form id="loginForm"><input id="identifier" placeholder="Admin email or mobile" required><input id="password" type="password" placeholder="Password" required><button class="r-btn">Login</button></form><div id="loginMessage"></div></section>
+<main id="app" class="wrap hidden">
+<header class="top"><div><h1>Return Inspection & Refund</h1><p>Inspect deposited returns and record customer refunds.</p></div><button class="r-btn secondary" id="refreshBtn">Refresh</button></header>
+<section class="panel"><div class="head"><div>Return / Order</div><div>Customer / Item</div><div>Inspection</div><div>Refund</div><div>Proof</div><div style="text-align:right">Action</div></div><div id="list"></div></section>
+</main>
+
+<div class="modal" id="inspectModal"><div class="card"><h2 id="inspectTitle">Inspect Return</h2><label>Inspection note</label><textarea id="inspectionNote" placeholder="Condition / issue / verification note"></textarea><div class="modal-actions"><button class="btn secondary" onclick="InspectionUI.closeInspect()">Cancel</button><button class="btn fail" onclick="InspectionUI.submitInspect('fail')">Fail Inspection</button><button class="btn pass" onclick="InspectionUI.submitInspect('pass')">Pass Inspection</button></div></div></div>
+
+<div class="modal" id="refundModal"><div class="card"><h2 id="refundTitle">Refund Customer</h2><label>Refund amount</label><input id="refundAmount" disabled><label>Payment method</label><select id="refundMethod"><option value="upi">UPI</option><option value="bank_transfer">Bank Transfer</option><option value="cash">Cash</option><option value="original_payment">Original Payment</option></select><label>Reference</label><input id="refundReference" placeholder="UPI / bank / refund reference"><label>Note (optional)</label><textarea id="refundNote"></textarea><div class="modal-actions"><button class="btn secondary" onclick="InspectionUI.closeRefund()">Cancel</button><button class="btn refund" onclick="InspectionUI.submitRefund()">Mark Refunded</button></div></div></div>
+
+<script src="../js/api.js"></script>
+<script>
+const InspectionUI={
+key:'desimall_admin_session',rows:[],current:null,
+session(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch(_){return{}}},
+esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))},
+money(v){return `₹${Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2})}`},
+async init(){const s=this.session();if(!s.token&&!s.refreshToken)loginBox.classList.remove('hidden');else{app.classList.remove('hidden');await this.load()}loginForm.onsubmit=e=>{e.preventDefault();this.login()};refreshBtn.onclick=()=>this.load()},
+async login(){try{const r=await DesiMallAPI.adminLogin({Identifier:identifier.value.trim(),Password:password.value});localStorage.setItem(this.key,JSON.stringify({token:r.token,refreshToken:r.refreshToken||r.session?.refresh_token||'',expiresAt:r.expiresAt||r.session?.expires_at||null,admin:r.admin}));loginBox.classList.add('hidden');app.classList.remove('hidden');await this.load()}catch(e){loginMessage.textContent=e?.message||'Admin login failed.'}},
+async load(){list.innerHTML='<div class="empty">Loading...</div>';try{const r=await DesiMallAPI.getAdminReturnInspections(this.session().token||'');this.rows=r.returns||[];list.innerHTML=this.rows.length?this.rows.map(x=>this.row(x)).join(''):'<div class="empty">No return waiting for inspection or refund.</div>'}catch(e){list.innerHTML=`<div class="empty">${this.esc(e?.message||'Could not load returns.')}</div>`}},
+row(x){const proofs=[x.PickupProofURL?`<a href="${this.esc(x.PickupProofURL)}" target="_blank">Pickup</a>`:'',x.ReceivedProofURL?`<a href="${this.esc(x.ReceivedProofURL)}" target="_blank">Deposit</a>`:''].filter(Boolean).join('');let action='';if(x.Status==='Received')action=`<button class="btn pass" onclick="InspectionUI.openInspect('${this.esc(x.ReturnID)}')">Inspect</button>`;else if(x.Status==='Inspection Passed')action=`<button class="btn refund" onclick="InspectionUI.openRefund('${this.esc(x.ReturnID)}')">Refund Customer</button>`;else action=`<span class="badge">${this.esc(x.Status)}</span>`;return `<div class="row"><div><div class="main">${this.esc(x.ReturnID)}</div><span class="sub">${this.esc(x.OrderID||'')}</span></div><div><div class="main">${this.esc(x.CustomerName||'Customer')}</div><span class="sub">${this.esc(x.ProductName||'')} × ${Number(x.Qty||1)}</span></div><div><span class="badge">${this.esc(x.Status)}</span><span class="sub">${this.esc(x.InspectionNote||'')}</span></div><div><div class="main">${this.money(x.RefundAmount)}</div><span class="sub">${this.esc(x.Refund?.PaymentMethod||'')}</span></div><div class="proofs">${proofs||'<span class="sub">—</span>'}</div><div class="actions">${action}</div></div>`},
+find(id){return this.rows.find(x=>String(x.ReturnID)===String(id))},
+openInspect(id){this.current=this.find(id);inspectionNote.value='';inspectTitle.textContent=`Inspect ${id}`;inspectModal.classList.add('show')},
+closeInspect(){inspectModal.classList.remove('show');this.current=null},
+async submitInspect(result){if(!this.current)return;const note=inspectionNote.value.trim();if(result==='fail'&&note.length<3)return alert('Please enter the rejection reason.');try{const r=await DesiMallAPI.inspectAdminReturn(this.current.ReturnID,result,note,this.session().token||'');alert(r.message||'Inspection updated.');this.closeInspect();await this.load()}catch(e){alert(e?.message||'Inspection failed.')}},
+openRefund(id){this.current=this.find(id);refundTitle.textContent=`Refund ${id}`;refundAmount.value=this.money(this.current?.RefundAmount||0);refundReference.value='';refundNote.value='';refundMethod.value='upi';refundModal.classList.add('show')},
+closeRefund(){refundModal.classList.remove('show');this.current=null},
+async submitRefund(){if(!this.current)return;const method=refundMethod.value,ref=refundReference.value.trim();if(['upi','bank_transfer','original_payment'].includes(method)&&ref.length<2)return alert('Enter refund reference.');try{const r=await DesiMallAPI.refundAdminReturn(this.current.ReturnID,method,ref,refundNote.value.trim(),this.session().token||'');alert(r.message||'Refund completed.');this.closeRefund();await this.load()}catch(e){alert(e?.message||'Refund failed.')}}
+};
+document.addEventListener('DOMContentLoaded',()=>InspectionUI.init());
+</script>
+<script src="../js/admin-shell.js"></script>
+</body></html>

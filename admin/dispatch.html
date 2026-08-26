@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dispatch - DesiMall</title>
+  <link rel="stylesheet" href="../css/rider.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-serif}
+    .dispatch-wrap{width:min(1180px,calc(100% - 32px));margin:36px auto}
+    .dispatch-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+    .dispatch-head h1{font-size:34px;margin:0}.dispatch-head p{color:#afbdd0}
+    .admin-login{max-width:460px;margin:70px auto;background:#19263a;border:1px solid #31445f;border-radius:18px;padding:24px}
+    .admin-login input{width:100%;box-sizing:border-box;margin:8px 0 16px;padding:13px;border-radius:10px;border:1px solid #42546e;background:#101720;color:#fff}
+    .hidden{display:none!important}
+    select{min-width:240px;padding:11px;border-radius:10px;background:#101720;color:#fff;border:1px solid #42546e}
+  
+    .dispatch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+    .dispatch-summary article{background:#19263a;border:1px solid #31445f;border-radius:12px;padding:13px}
+    .dispatch-summary small{display:block;color:#9fb0c4}.dispatch-summary strong{display:block;font-size:24px;margin-top:5px}
+    .dispatch-tez{border-color:#8a4a1c!important;box-shadow:0 0 0 1px rgba(255,101,0,.14)}
+    .tez-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border-radius:999px;background:#ff6500;color:#fff;font-size:9px;font-weight:900}
+    .tez-clock{display:inline-flex;align-items:center;gap:5px;color:#8cf0b5;font-size:10px;font-weight:800}
+    .tez-clock.late{color:#ff9d9d}
+    .rider-match-note{font-size:9px;color:#9fb0c4;margin-top:5px}
+
+  </style>
+<link rel="stylesheet" href="../css/admin-professional.css">
+</head>
+
+<body>
+  <section id="adminLoginBox" class="admin-login hidden">
+    <h1>Admin Dispatch Login</h1>
+    <p>Rider assignment ke liye active admin account se login karein.</p>
+
+    <form id="adminLoginForm">
+      <label>Email or mobile</label>
+      <input id="adminIdentifier" required>
+
+      <label>Password</label>
+      <input id="adminPassword" type="password" required>
+
+      <button class="r-btn">Login</button>
+    </form>
+
+    <div id="adminLoginMessage" class="r-msg"></div>
+  </section>
+
+  <main id="dispatchApp" class="dispatch-wrap hidden">
+    <header class="dispatch-head">
+      <div>
+        <h1>Admin Dispatch</h1>
+        <p>Tez orders first priority me dikhte hain. Matching service-pincode rider assign karein.</p>
+      </div>
+
+      <button class="r-btn secondary" id="dispatchRefresh">Refresh</button>
+    </header>
+
+    <section class="dispatch-summary">
+      <article><small>Ready orders</small><strong id="readyCount">0</strong></article>
+      <article><small>Tez priority</small><strong id="tezReadyCount">0</strong></article>
+      <article><small>Active riders</small><strong id="activeRiderCount">0</strong></article>
+    </section>
+
+    <section class="r-panel">
+      <div id="dispatchList" class="r-orders"></div>
+    </section>
+  </main>
+
+<script src="../js/api.js?v=0.27.0"></script>
+<script>
+const DispatchApp = {
+  key: 'desimall_admin_session',
+
+  session() {
+    try { return JSON.parse(localStorage.getItem(this.key)) || {}; }
+    catch (_) { return {}; }
+  },
+
+  async init() {
+    const s = this.session();
+
+    if (!s.token && !s.refreshToken) {
+      adminLoginBox.classList.remove('hidden');
+    } else {
+      dispatchApp.classList.remove('hidden');
+      await this.load();
+    }
+
+    adminLoginForm.onsubmit = e => {
+      e.preventDefault();
+      this.login();
+    };
+
+    dispatchRefresh.onclick = () => this.load();
+  },
+
+  async login() {
+    const message = adminLoginMessage;
+    message.textContent = '';
+
+    try {
+      const r = await DesiMallAPI.adminLogin({
+        Identifier: adminIdentifier.value.trim(),
+        Password: adminPassword.value
+      });
+
+      localStorage.setItem(
+        this.key,
+        JSON.stringify({
+          token: r.token,
+          refreshToken: r.refreshToken || r.session?.refresh_token || '',
+          expiresAt: r.expiresAt || r.session?.expires_at || null,
+          admin: r.admin
+        })
+      );
+
+      adminLoginBox.classList.add('hidden');
+      dispatchApp.classList.remove('hidden');
+      await this.load();
+    } catch (error) {
+      message.textContent = error?.message || 'Admin login failed.';
+    }
+  },
+
+  async load() {
+    dispatchList.innerHTML = '<div class="r-empty">Loading...</div>';
+
+    try {
+      const r = await DesiMallAPI.getDispatchOrders(this.session().token || '');
+
+      const orderList = r.orders || [];
+      const riderList = r.riders || [];
+
+      readyCount.textContent = orderList.length;
+      tezReadyCount.textContent = orderList.filter(o => o.IsTez).length;
+      activeRiderCount.textContent = riderList.length;
+
+      dispatchList.innerHTML = orderList.length
+        ? orderList.map(o => this.card(o, riderList)).join('')
+        : '<div class="r-empty">No ready orders waiting for rider.</div>';
+    } catch (error) {
+      if (error?.status === 401 || error?.status === 403) {
+        adminLoginBox.classList.remove('hidden');
+        dispatchApp.classList.add('hidden');
+      }
+
+      dispatchList.innerHTML =
+        `<div class="r-empty">${this.esc(error?.message || 'Unable to load dispatch')}</div>`;
+    }
+  },
+
+  card(o, riders) {
+    const items = (o.Items || [])
+      .map(i => `${this.esc(i.ProductName)} × ${Number(i.Qty || 0)}`)
+      .join(', ');
+
+    const isTez = Boolean(
+      o.IsTez ||
+      String(o.FulfillmentMode || '').toLowerCase() === 'tez'
+    );
+
+    const deliveryPincode = String(o.DeliveryPincode || '');
+    const matchingRiders = isTez
+      ? riders.filter(r =>
+          String(r.ServicePincode || '') === deliveryPincode
+        )
+      : riders;
+
+    const promised = o.PromisedBy ? new Date(o.PromisedBy) : null;
+    const remainingMs = promised ? promised.getTime() - Date.now() : null;
+    const remainingMin = remainingMs == null
+      ? null
+      : Math.ceil(remainingMs / 60000);
+
+    const clockText = remainingMin == null
+      ? (o.DeliveryTargetMinMinutes && o.DeliveryTargetMaxMinutes
+          ? `Target ${o.DeliveryTargetMinMinutes}–${o.DeliveryTargetMaxMinutes} min`
+          : 'Tez priority')
+      : (remainingMin >= 0
+          ? `${remainingMin} min to target`
+          : `${Math.abs(remainingMin)} min past target`);
+
+    return `<article class="r-order ${isTez ? 'dispatch-tez' : ''}">
+      <div class="r-order-head">
+        <div>
+          <strong>${this.esc(o.OrderID)}</strong>
+          ${isTez ? '<span class="tez-tag"><i class="fa-solid fa-bolt"></i> Tez</span>' : ''}
+        </div>
+        <div>
+          ${isTez ? `<span class="tez-clock ${remainingMin != null && remainingMin < 0 ? 'late' : ''}"><i class="fa-solid fa-clock"></i> ${this.esc(clockText)}</span>` : ''}
+          <span class="r-status">Ready for Pickup</span>
+        </div>
+      </div>
+
+      <div class="r-order-body">
+        <div>
+          <p><b>${items}</b></p>
+          <p>${this.esc(o.CustomerName)} · ${this.esc(o.CustomerMobile)}</p>
+        </div>
+
+        <div>
+          <p>${this.esc(o.DeliveryAddress)}</p>
+          <p>₹${Number(o.TotalAmount || 0).toLocaleString('en-IN')} · ${this.esc(o.PaymentMode)}</p>
+        </div>
+      </div>
+
+      <div class="r-order-actions">
+        <div>
+          <select id="r-${this.esc(o.OrderID)}" ${matchingRiders.length ? '' : 'disabled'}>
+            ${matchingRiders.length
+              ? matchingRiders.map(x =>
+                  `<option value="${this.esc(x.RiderID)}">${this.esc(x.RiderName)} · ${this.esc(x.VehicleNumber || x.Mobile)}${isTez ? ` · ${this.esc(x.ServicePincode)}` : ''}</option>`
+                ).join('')
+              : '<option>No matching rider</option>'}
+          </select>
+          ${isTez ? `<div class="rider-match-note">Tez requires rider service pincode ${this.esc(deliveryPincode || '—')}.</div>` : ''}
+        </div>
+
+        <button class="r-btn" ${matchingRiders.length ? '' : 'disabled'} onclick="DispatchApp.assign('${this.esc(o.OrderID)}')">
+          ${isTez ? 'Assign Tez rider' : 'Assign rider'}
+        </button>
+      </div>
+    </article>`;
+  },
+
+  async assign(id) {
+    const rider = document.getElementById('r-' + id)?.value;
+    if (!rider) return alert('No active rider available.');
+
+    try {
+      const r = await DesiMallAPI.assignRider(
+        id,
+        rider,
+        this.session().token || ''
+      );
+
+      alert(r.message || 'Rider assigned.');
+      if (r.success) await this.load();
+    } catch (error) {
+      alert(error?.message || 'Rider assignment failed.');
+    }
+  },
+
+  esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => DispatchApp.init());
+</script>
+<script src="../js/admin-shell.js"></script>
+</body>
+</html>

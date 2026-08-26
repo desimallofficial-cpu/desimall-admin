@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tez Management - DesiMall Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css">
+<link rel="stylesheet" href="../css/admin-professional.css">
+<link rel="stylesheet" href="../css/admin-tez.css?v=0.25.0">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-side">
+    <a class="admin-brand" href="index.html"><i class="fa-solid fa-store"></i> Desi<span>Mall</span></a>
+    <nav class="admin-nav">
+      <a href="index.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+      <a href="orders.html"><i class="fa-solid fa-box"></i>Orders</a>
+      <a href="dispatch.html"><i class="fa-solid fa-truck-fast"></i>Dispatch</a>
+      <a href="returns.html"><i class="fa-solid fa-rotate-left"></i>Return Management</a>
+      <a href="inventory.html"><i class="fa-solid fa-warehouse"></i>Inventory</a>
+      <a href="products.html"><i class="fa-solid fa-box-open"></i>Product Management</a>
+      <a href="seller-management.html"><i class="fa-solid fa-shop"></i>Seller Management</a>
+      <a href="rider-management.html"><i class="fa-solid fa-motorcycle"></i>Rider Management</a>
+      <a class="active" href="tez-management.html"><i class="fa-solid fa-bolt"></i>Tez Management</a>
+      <a href="marketplace-settings.html"><i class="fa-solid fa-sliders"></i>Marketplace Settings</a>
+      <a href="finance.html"><i class="fa-solid fa-indian-rupee-sign"></i>Finance</a>
+      <a href="support.html"><i class="fa-solid fa-headset"></i>Support</a>
+      <a href="../index.html" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i>Website Preview</a>
+    </nav>
+    <div class="admin-side-foot">Founder &amp; Developed by Suraj Kumar</div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="tez-admin-head">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-bolt"></i> FAST DELIVERY CONTROL</span>
+        <h1>Tez Management</h1>
+        <p>Control real coverage, seller readiness and product eligibility without SQL.</p>
+      </div>
+      <div class="head-actions">
+        <a class="a-btn" href="../pages/tez.html" target="_blank"><i class="fa-solid fa-eye"></i> Customer Tez</a>
+        <button class="a-btn primary" id="refreshTez"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+    </header>
+
+    <section class="tez-stats">
+      <article><small>Zones</small><strong id="statZones">0</strong></article>
+      <article><small>Active seller coverage</small><strong id="statCoverage">0</strong></article>
+      <article><small>Tez products</small><strong id="statEnabled">0</strong></article>
+      <article><small>Currently in stock</small><strong id="statInStock">0</strong></article>
+    </section>
+
+    <section class="tez-panel">
+      <div class="panel-title">
+        <div><h2>1. Tez Zone</h2><p>Configure delivery promise and zone-level fee.</p></div>
+      </div>
+      <div id="zoneContainer" class="zone-grid"></div>
+    </section>
+
+    <section class="tez-panel">
+      <div class="panel-title">
+        <div><h2>2. Seller Coverage</h2><p>Only active and verified sellers should be enabled for a Tez zone.</p></div>
+        <input id="sellerSearch" class="admin-search" placeholder="Search seller or shop">
+      </div>
+      <div class="table-scroll">
+        <table class="tez-table">
+          <thead><tr><th>Seller</th><th>Account</th><th>Zone</th><th>Prep</th><th>Capacity</th><th>Tez</th><th>Action</th></tr></thead>
+          <tbody id="sellerCoverageBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tez-panel">
+      <div class="panel-title">
+        <div><h2>3. Product Eligibility</h2><p>Enable only products that can actually be fulfilled quickly.</p></div>
+        <div class="filter-row">
+          <input id="productSearch" class="admin-search" placeholder="Search product, SKU or seller">
+          <select id="productFilter">
+            <option value="all">All products</option>
+            <option value="enabled">Tez enabled</option>
+            <option value="disabled">Not enabled</option>
+            <option value="stock">Enabled + in stock</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="tez-table product-table">
+          <thead><tr><th>Product</th><th>Seller</th><th>Stock</th><th>Min stock</th><th>Max qty/order</th><th>Priority</th><th>Tez</th><th>Action</th></tr></thead>
+          <tbody id="tezProductBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="adminToast" class="toast-admin"></div>
+<script src="../js/api.js?v=0.25.1"></script>
+<script src="../js/admin-tez.js?v=0.25.1"></script>
+<script src="../js/admin-prefetch.js"></script>
+<script src="../js/admin-shell.js?v=0.25.1"></script>
+</body>
+</html>
