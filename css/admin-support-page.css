@@ -1,0 +1,505 @@
+
+/* ============================================================
+   DesiMall Admin Support — Professional workspace v1.0.4
+   Loaded AFTER admin-professional.css on purpose.
+   ============================================================ */
+
+body[data-page="support"]{
+  --sup-bg:#0d1725;
+  --sup-card:#142238;
+  --sup-card2:#101d2f;
+  --sup-line:#2b405b;
+  --sup-line2:#344d6a;
+  --sup-text:#f5f8fc;
+  --sup-muted:#8ea3bb;
+  --sup-orange:#ff6b00;
+  --sup-blue:#25496f;
+}
+
+body[data-page="support"] .admin-main{
+  min-width:0 !important;
+  padding-bottom:32px !important;
+}
+
+/* Header */
+body[data-page="support"] .admin-head{
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+  margin-bottom:18px !important;
+}
+body[data-page="support"] .admin-head>div:first-child{
+  margin-right:auto !important;
+}
+body[data-page="support"] .admin-head h1{
+  margin:0 0 5px !important;
+}
+body[data-page="support"] .admin-head p{
+  margin:0 !important;
+  color:var(--sup-muted) !important;
+}
+body[data-page="support"] .live-pill{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  min-height:38px !important;
+  padding:0 13px !important;
+  border:1px solid #275f50 !important;
+  border-radius:11px !important;
+  background:#113329 !important;
+  color:#8cf5cf !important;
+  font-size:12px !important;
+  font-weight:850 !important;
+}
+
+/* Stat cards */
+body[data-page="support"] .stats{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:14px !important;
+  margin:0 0 18px !important;
+}
+body[data-page="support"] .stats .stat{
+  min-width:0 !important;
+  min-height:100px !important;
+  padding:18px !important;
+  border:1px solid var(--sup-line) !important;
+  border-radius:15px !important;
+  background:linear-gradient(180deg,#17263d,#142238) !important;
+}
+body[data-page="support"] .stats .stat small{
+  color:#a4b6ca !important;
+  font-weight:700 !important;
+}
+body[data-page="support"] .stats .stat strong{
+  display:block !important;
+  margin-top:7px !important;
+  font-size:29px !important;
+  line-height:1 !important;
+  color:#fff !important;
+}
+
+/* Main support card */
+body[data-page="support"] .panel{
+  border:1px solid var(--sup-line) !important;
+  border-radius:17px !important;
+  background:#152339 !important;
+  box-shadow:none !important;
+}
+body[data-page="support"] .admin-main>section.panel{
+  padding:18px !important;
+  overflow:hidden !important;
+}
+body[data-page="support"] .panel-head{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  flex-wrap:wrap !important;
+  margin:0 0 16px !important;
+}
+body[data-page="support"] .panel-head h2{
+  margin:0 0 10px !important;
+  font-size:22px !important;
+}
+
+/* Role tabs */
+body[data-page="support"] .support-type-tabs{
+  display:flex !important;
+  gap:7px !important;
+  flex-wrap:wrap !important;
+}
+body[data-page="support"] .support-type-tabs button{
+  height:35px !important;
+  padding:0 13px !important;
+  border:1px solid #344c67 !important;
+  border-radius:10px !important;
+  background:#101d2f !important;
+  color:#bed0e4 !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+}
+body[data-page="support"] .support-type-tabs button.active{
+  background:var(--sup-orange) !important;
+  border-color:var(--sup-orange) !important;
+  color:#fff !important;
+}
+
+/* Filters */
+body[data-page="support"] .admin-actions{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+  margin-left:auto !important;
+}
+body[data-page="support"] .admin-actions input,
+body[data-page="support"] .admin-actions select{
+  height:38px !important;
+  min-width:0 !important;
+  border:1px solid #344c67 !important;
+  border-radius:10px !important;
+  background:#0f1b2c !important;
+  color:#edf4fb !important;
+  padding:0 11px !important;
+  outline:none !important;
+  font-size:12px !important;
+}
+body[data-page="support"] .admin-actions input{
+  width:250px !important;
+}
+body[data-page="support"] .admin-actions select{
+  width:150px !important;
+}
+body[data-page="support"] .admin-actions input:focus,
+body[data-page="support"] .admin-actions select:focus{
+  border-color:#54799f !important;
+  box-shadow:0 0 0 2px rgba(84,121,159,.12) !important;
+}
+
+/* Core 2-column support workspace */
+body[data-page="support"] .support-layout{
+  display:grid !important;
+  grid-template-columns:minmax(310px,34%) minmax(0,1fr) !important;
+  gap:14px !important;
+  width:100% !important;
+  min-height:560px !important;
+  align-items:stretch !important;
+}
+
+/* Ticket list */
+body[data-page="support"] #adminTicketList.ticket-list{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:9px !important;
+  min-width:0 !important;
+  width:100% !important;
+  max-height:680px !important;
+  overflow:auto !important;
+  padding:10px !important;
+  border:1px solid var(--sup-line) !important;
+  border-radius:14px !important;
+  background:#0f1b2c !important;
+}
+body[data-page="support"] .ticket-item{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  padding:13px !important;
+  margin:0 !important;
+  border:1px solid #2c425e !important;
+  border-radius:12px !important;
+  background:#16253a !important;
+  cursor:pointer !important;
+  transition:.14s ease !important;
+}
+body[data-page="support"] .ticket-item:hover{
+  border-color:#466889 !important;
+  transform:translateY(-1px) !important;
+}
+body[data-page="support"] .ticket-item.active{
+  border-color:var(--sup-orange) !important;
+  background:linear-gradient(90deg,rgba(255,107,0,.10),#16253a 25%) !important;
+  box-shadow:inset 3px 0 0 var(--sup-orange) !important;
+}
+body[data-page="support"] .ticket-item.unread{
+  box-shadow:inset 3px 0 0 #44b0ff !important;
+}
+body[data-page="support"] .ticket-row{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:8px !important;
+}
+body[data-page="support"] .ticket-row strong{
+  min-width:0 !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+  font-size:12px !important;
+  color:#eaf3fd !important;
+}
+body[data-page="support"] .ticket-item h3{
+  margin:9px 0 !important;
+  font-size:15px !important;
+  line-height:1.3 !important;
+  color:#fff !important;
+}
+body[data-page="support"] .ticket-meta{
+  display:flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  flex-wrap:wrap !important;
+  color:#9eb1c6 !important;
+  font-size:11px !important;
+  line-height:1.35 !important;
+}
+body[data-page="support"] .user-type,
+body[data-page="support"] .ticket-badge{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:24px !important;
+  padding:4px 8px !important;
+  border-radius:999px !important;
+  white-space:nowrap !important;
+  line-height:1 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  flex:0 0 auto !important;
+}
+body[data-page="support"] .user-type{
+  background:#25466c !important;
+  color:#d9ebff !important;
+}
+body[data-page="support"] .ticket-badge{
+  background:#253a55 !important;
+  color:#dcecff !important;
+}
+body[data-page="support"] .priority-Urgent{
+  background:#782f39 !important;color:#ffd9dd !important;
+}
+body[data-page="support"] .priority-High{
+  background:#6a4520 !important;color:#ffe1b4 !important;
+}
+body[data-page="support"] .status-Resolved,
+body[data-page="support"] .status-Closed{
+  background:#174b3c !important;color:#c8ffe8 !important;
+}
+
+/* Detail pane */
+body[data-page="support"] #adminTicketDetail.ticket-detail-card{
+  display:block !important;
+  min-width:0 !important;
+  width:100% !important;
+  min-height:560px !important;
+  margin:0 !important;
+  padding:18px !important;
+  overflow:hidden !important;
+  border:1px solid var(--sup-line) !important;
+  border-radius:14px !important;
+  background:#111e30 !important;
+}
+body[data-page="support"] .support-empty{
+  min-height:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  padding:24px !important;
+  text-align:center !important;
+  color:#8fa3ba !important;
+}
+body[data-page="support"] .support-empty i{
+  font-size:25px !important;
+  color:#6e8aa8 !important;
+}
+body[data-page="support"] .ticket-detail-head{
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  margin-bottom:12px !important;
+}
+body[data-page="support"] .ticket-detail-head>div{
+  min-width:0 !important;
+}
+body[data-page="support"] .ticket-detail-head h2{
+  margin:0 0 8px !important;
+  font-size:23px !important;
+  line-height:1.2 !important;
+  color:#fff !important;
+}
+body[data-page="support"] .ticket-description{
+  min-height:78px !important;
+  max-height:150px !important;
+  overflow:auto !important;
+  margin:14px 0 10px !important;
+  padding:13px 14px !important;
+  border:1px solid #2c425e !important;
+  border-radius:12px !important;
+  background:#0d1929 !important;
+  color:#e5edf6 !important;
+  line-height:1.55 !important;
+  white-space:pre-wrap !important;
+}
+
+/* Conversation */
+body[data-page="support"] .support-chat{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:9px !important;
+  min-height:110px !important;
+  max-height:280px !important;
+  overflow:auto !important;
+  margin:12px 0 !important;
+  padding:12px !important;
+  border:1px solid #263c57 !important;
+  border-radius:12px !important;
+  background:#0b1624 !important;
+}
+body[data-page="support"] .chat-message{
+  width:max-content !important;
+  max-width:76% !important;
+  padding:10px 12px !important;
+  border-radius:12px !important;
+  border:1px solid #31506f !important;
+  background:#1a2d45 !important;
+  color:#fff !important;
+  line-height:1.45 !important;
+}
+body[data-page="support"] .chat-message.admin{
+  align-self:flex-end !important;
+  background:#5a2f1f !important;
+  border-color:#7c452e !important;
+}
+body[data-page="support"] .chat-message.seller{
+  align-self:flex-start !important;
+  background:#173a30 !important;
+  border-color:#285847 !important;
+}
+body[data-page="support"] .chat-message strong{
+  display:block !important;
+  margin-bottom:3px !important;
+  font-size:12px !important;
+}
+body[data-page="support"] .chat-message small{
+  display:block !important;
+  margin-top:5px !important;
+  color:#a4b4c5 !important;
+  font-size:9px !important;
+}
+body[data-page="support"] .attachment-link{
+  display:inline-block !important;
+  margin-top:5px !important;
+  color:#ffc078 !important;
+  font-size:11px !important;
+}
+
+/* Status / Priority / Reply form */
+body[data-page="support"] .form-grid{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:11px !important;
+  margin-top:12px !important;
+}
+body[data-page="support"] .field{
+  min-width:0 !important;
+}
+body[data-page="support"] .field.full{
+  grid-column:1/-1 !important;
+}
+body[data-page="support"] .field label{
+  display:block !important;
+  margin-bottom:6px !important;
+  color:#c8d5e3 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+}
+body[data-page="support"] .field select{
+  width:100% !important;
+  height:40px !important;
+  border:1px solid #344c67 !important;
+  border-radius:10px !important;
+  background:#0e1a2a !important;
+  color:#fff !important;
+  padding:0 10px !important;
+  outline:none !important;
+}
+body[data-page="support"] .chat-tools{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  gap:9px !important;
+  align-items:stretch !important;
+}
+body[data-page="support"] .chat-tools textarea{
+  width:100% !important;
+  min-width:0 !important;
+  min-height:88px !important;
+  max-height:170px !important;
+  margin:0 !important;
+  padding:12px !important;
+  resize:vertical !important;
+  border:1px solid #344c67 !important;
+  border-radius:11px !important;
+  background:#0e1a2a !important;
+  color:#fff !important;
+  outline:none !important;
+  line-height:1.45 !important;
+}
+body[data-page="support"] .chat-tools textarea:focus{
+  border-color:var(--sup-orange) !important;
+  box-shadow:0 0 0 2px rgba(255,107,0,.10) !important;
+}
+body[data-page="support"] .chat-tools button.a-btn.primary{
+  position:static !important;
+  align-self:stretch !important;
+  min-width:92px !important;
+  height:auto !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:11px !important;
+  background:var(--sup-orange) !important;
+  color:#fff !important;
+  font-weight:900 !important;
+}
+
+/* Scrollbars */
+body[data-page="support"] #adminTicketList::-webkit-scrollbar,
+body[data-page="support"] .support-chat::-webkit-scrollbar,
+body[data-page="support"] .ticket-description::-webkit-scrollbar{
+  width:7px !important;
+}
+body[data-page="support"] #adminTicketList::-webkit-scrollbar-thumb,
+body[data-page="support"] .support-chat::-webkit-scrollbar-thumb,
+body[data-page="support"] .ticket-description::-webkit-scrollbar-thumb{
+  background:#38516d !important;
+  border-radius:99px !important;
+}
+
+/* Responsive */
+@media(max-width:1180px){
+  body[data-page="support"] .support-layout{
+    grid-template-columns:minmax(280px,38%) minmax(0,1fr) !important;
+  }
+  body[data-page="support"] .admin-actions{
+    width:100% !important;
+    margin-left:0 !important;
+  }
+}
+@media(max-width:900px){
+  body[data-page="support"] .support-layout{
+    grid-template-columns:1fr !important;
+  }
+  body[data-page="support"] #adminTicketList.ticket-list{
+    max-height:340px !important;
+  }
+  body[data-page="support"] #adminTicketDetail.ticket-detail-card{
+    min-height:440px !important;
+  }
+}
+@media(max-width:720px){
+  body[data-page="support"] .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  body[data-page="support"] .admin-actions input,
+  body[data-page="support"] .admin-actions select{
+    width:100% !important;
+  }
+  body[data-page="support"] .form-grid{
+    grid-template-columns:1fr !important;
+  }
+  body[data-page="support"] .field.full{
+    grid-column:auto !important;
+  }
+  body[data-page="support"] .chat-tools{
+    grid-template-columns:1fr !important;
+  }
+  body[data-page="support"] .chat-tools button.a-btn.primary{
+    min-height:44px !important;
+  }
+}
