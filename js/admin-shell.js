@@ -1,6 +1,16 @@
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
 
+  if(page !== 'login.html'){
+    let session=null;
+    try{session=JSON.parse(localStorage.getItem('desimall_admin_session')||'null')}catch(_){}
+    if(!session?.token){
+      const next=encodeURIComponent(page + location.search + location.hash);
+      location.replace(`login.html?next=${next}`);
+      return;
+    }
+  }
+
   const groups = [
     ['Overview', [
       ['index.html','fa-chart-line','Dashboard'],
@@ -49,6 +59,12 @@
         <span>Desi<span style="color:#ff6b00">Mall</span></span>
       </a>
       <nav class="admin-nav">${buildNav()}</nav>
+      <div class="admin-side-logout">
+        <button type="button" id="adminGlobalLogout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
       <div class="admin-side-foot">
         DesiMall Admin Center<br>
         Founder &amp; Developed by Suraj Kumar
@@ -99,4 +115,12 @@
   }
 
   fillSidebar(side);
+
+  const logout=document.getElementById('adminGlobalLogout');
+  if(logout){
+    logout.onclick=()=>{
+      localStorage.removeItem('desimall_admin_session');
+      location.replace('login.html');
+    };
+  }
 })();

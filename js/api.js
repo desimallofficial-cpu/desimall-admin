@@ -1484,6 +1484,12 @@ const DesiMallAPI = {
       token
     });
   },
+  adminRefresh(refreshToken = '') {
+    return this._rest('/api/v1/admin/refresh', {
+      method: 'POST',
+      data: { refresh_token: refreshToken }
+    });
+  },
 
   getDispatchOrders(token = '') {
     return this._roleRest('admin', '/api/v1/admin/dispatch', {
