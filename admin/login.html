@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login - DesiMall</title>
+<meta name="theme-color" content="#101925">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-login.css?v=1.0.2">
+</head>
+<body>
+<main class="admin-login-page">
+  <section class="admin-login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon"><i class="fa-solid fa-store"></i></div>
+      <div>
+        <div class="login-brand-name">Desi<span>Mall</span></div>
+        <div class="login-brand-sub">Admin Center</div>
+      </div>
+    </div>
+
+    <div class="login-copy">
+      <span class="login-kicker">SECURE ADMIN ACCESS</span>
+      <h1>Welcome back</h1>
+      <p>Sign in with your authorized DesiMall administrator account.</p>
+    </div>
+
+    <form id="adminLoginForm" autocomplete="on" novalidate>
+      <label>
+        <span>Email or mobile</span>
+        <div class="login-field">
+          <i class="fa-solid fa-user-shield"></i>
+          <input id="adminIdentifier" name="identifier" autocomplete="username"
+                 placeholder="Email or mobile number" required>
+        </div>
+      </label>
+
+      <label>
+        <span>Password</span>
+        <div class="login-field">
+          <i class="fa-solid fa-lock"></i>
+          <input id="adminPassword" name="password" type="password"
+                 autocomplete="current-password" placeholder="Enter password" required>
+          <button type="button" id="toggleAdminPassword" class="password-toggle"
+                  aria-label="Show password" title="Show password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+      </label>
+
+      <div id="adminLoginMessage" class="login-message" role="status" aria-live="polite"></div>
+
+      <button type="submit" id="adminLoginButton" class="login-submit">
+        <span>Sign in to Admin</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+
+    <div class="login-security">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Authorized administrators only</span>
+    </div>
+  </section>
+</main>
+
+<script src="../js/api.js?v=1.0.2"></script>
+<script src="../js/admin-login.js?v=1.0.2"></script>
+</body>
+</html>

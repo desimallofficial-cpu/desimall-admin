@@ -12,7 +12,7 @@ body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-seri
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:5000}.modal.show{display:flex}.card{width:min(500px,100%);background:#19263a;border:1px solid #31445f;border-radius:18px;padding:22px}.card h2{margin-top:0}.card label{display:block;margin:12px 0 5px;font-size:12px;font-weight:700}.card textarea,.card input,.card select{width:100%;box-sizing:border-box;padding:11px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}.card textarea{min-height:90px}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 @media(max-width:1000px){.head{display:none}.row{grid-template-columns:1fr 1fr}.actions{justify-content:flex-start}}@media(max-width:620px){.row{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="../css/admin-professional.css">
+<link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
 </head>
 <body>
 <section id="loginBox" class="login hidden"><h1>Admin Login</h1><form id="loginForm"><input id="identifier" placeholder="Admin email or mobile" required><input id="password" type="password" placeholder="Password" required><button class="r-btn">Login</button></form><div id="loginMessage"></div></section>
@@ -25,7 +25,7 @@ body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-seri
 
 <div class="modal" id="refundModal"><div class="card"><h2 id="refundTitle">Refund Customer</h2><label>Refund amount</label><input id="refundAmount" disabled><label>Payment method</label><select id="refundMethod"><option value="upi">UPI</option><option value="bank_transfer">Bank Transfer</option><option value="cash">Cash</option><option value="original_payment">Original Payment</option></select><label>Reference</label><input id="refundReference" placeholder="UPI / bank / refund reference"><label>Note (optional)</label><textarea id="refundNote"></textarea><div class="modal-actions"><button class="btn secondary" onclick="InspectionUI.closeRefund()">Cancel</button><button class="btn refund" onclick="InspectionUI.submitRefund()">Mark Refunded</button></div></div></div>
 
-<script src="../js/api.js"></script>
+<script src="../js/api.js?v=1.0.2"></script>
 <script>
 const InspectionUI={
 key:'desimall_admin_session',rows:[],current:null,
@@ -46,5 +46,5 @@ async submitRefund(){if(!this.current)return;const method=refundMethod.value,ref
 };
 document.addEventListener('DOMContentLoaded',()=>InspectionUI.init());
 </script>
-<script src="../js/admin-shell.js"></script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
 </body></html>

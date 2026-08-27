@@ -191,3 +191,30 @@ body[data-admin-unified="1"] .returns-wrap{
     padding:22px 18px 44px!important;
   }
 }
+
+
+/* Standalone Admin auth/logout v1.0.2 */
+.admin-side-logout{
+  margin-top:auto;
+  padding:10px 14px 0;
+}
+.admin-side-logout button{
+  width:100%;
+  height:42px;
+  border:1px solid #30445e;
+  border-radius:10px;
+  background:#132034;
+  color:#dce6f2;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.admin-side-logout button:hover{
+  border-color:#76452c;
+  background:#2a211e;
+  color:#fff;
+}
+.admin-side-logout i{color:#ff7620}

@@ -10,7 +10,7 @@ body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-seri
 .login input{width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
 .cod-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #27384f}
 .cod-row small{display:block;color:#9fb0c4;margin-top:4px}@media(max-width:800px){.cod-row{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="../css/admin-professional.css">
+</style><link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
 </head>
 <body>
 <section id="loginBox" class="login hidden"><h1>Admin COD Login</h1><form id="loginForm">
@@ -21,7 +21,7 @@ body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-seri
 <button class="r-btn secondary" id="refreshBtn">Refresh</button></header>
 <section class="r-stats" style="grid-template-columns:1fr"><article class="r-stat"><span>Total COD To Receive</span><strong id="totalOutstanding">₹0</strong></article></section>
 <section class="r-panel"><div id="list"></div></section></main>
-<script src="../js/api.js"></script>
+<script src="../js/api.js?v=1.0.2"></script>
 <script>
 const CODAdmin={
 key:'desimall_admin_session',
@@ -65,5 +65,5 @@ async receive(orderId){
 };
 document.addEventListener('DOMContentLoaded',()=>CODAdmin.init());
 </script>
-<script src="../js/admin-shell.js"></script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
 </body></html>
