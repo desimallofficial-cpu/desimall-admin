@@ -475,3 +475,292 @@
   border-color:#ff6b00!important;
   box-shadow:0 0 0 2px rgba(255,107,0,.10);
 }
+
+
+/* ==========================================================
+   DesiMall Admin Support — standalone layout stabilization v1.0.3
+   Fixes collapsed/grid-less support UI after repo separation.
+   ========================================================== */
+
+body[data-page="support"] .admin-main{
+  min-width:0;
+  overflow-x:hidden;
+}
+
+body[data-page="support"] .admin-main > .admin-page-head,
+body[data-page="support"] .admin-main > .admin-stats,
+body[data-page="support"] .admin-main > .support-admin-wrap,
+body[data-page="support"] .admin-main > .support-page,
+body[data-page="support"] .admin-main > section{
+  width:100%;
+  max-width:none;
+}
+
+body[data-page="support"] .support-admin-wrap,
+body[data-page="support"] .support-page,
+body[data-page="support"] .support-shell{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+
+body[data-page="support"] .support-stats,
+body[data-page="support"] .admin-support-stats{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  margin:0 0 20px !important;
+}
+
+body[data-page="support"] .support-stats > *,
+body[data-page="support"] .admin-support-stats > *{
+  min-width:0 !important;
+}
+
+body[data-page="support"] .support-panel,
+body[data-page="support"] .support-admin-panel,
+body[data-page="support"] .support-center{
+  background:#162338 !important;
+  border:1px solid #2b405b !important;
+  border-radius:18px !important;
+  padding:20px !important;
+  overflow:hidden !important;
+}
+
+body[data-page="support"] .support-toolbar,
+body[data-page="support"] .support-filters{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:14px !important;
+  flex-wrap:wrap !important;
+  margin-bottom:16px !important;
+}
+
+body[data-page="support"] .support-tabs{
+  display:flex !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+}
+
+body[data-page="support"] .support-filter-controls{
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  flex-wrap:wrap !important;
+}
+
+body[data-page="support"] .support-filter-controls input,
+body[data-page="support"] .support-filter-controls select{
+  min-height:38px !important;
+  border:1px solid #314863 !important;
+  border-radius:10px !important;
+  background:#0f1a2a !important;
+  color:#f5f8fc !important;
+  padding:0 11px !important;
+}
+
+body[data-page="support"] .support-workspace,
+body[data-page="support"] .support-pro-layout,
+body[data-page="support"] .admin-support-layout{
+  display:grid !important;
+  grid-template-columns:minmax(300px, 34%) minmax(0, 1fr) !important;
+  gap:18px !important;
+  min-height:540px !important;
+  width:100% !important;
+  align-items:stretch !important;
+}
+
+body[data-page="support"] .support-ticket-pane,
+body[data-page="support"] .support-list-pane,
+body[data-page="support"] .admin-support-list{
+  min-width:0 !important;
+  width:100% !important;
+  border:1px solid #2b405b !important;
+  border-radius:14px !important;
+  background:#111d2e !important;
+  overflow:hidden !important;
+}
+
+body[data-page="support"] .support-detail-pane,
+body[data-page="support"] .admin-support-detail{
+  min-width:0 !important;
+  width:100% !important;
+  border:1px solid #2b405b !important;
+  border-radius:14px !important;
+  background:#111d2e !important;
+  overflow:hidden !important;
+}
+
+body[data-page="support"] .ticket-list,
+body[data-page="support"] #adminTicketList{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  padding:12px !important;
+  max-height:620px !important;
+  overflow:auto !important;
+}
+
+body[data-page="support"] .ticket-pro-item,
+body[data-page="support"] .support-ticket-card,
+body[data-page="support"] .admin-ticket-card{
+  display:block !important;
+  width:100% !important;
+  padding:14px !important;
+  border:1px solid #2f4663 !important;
+  border-radius:12px !important;
+  background:#17253a !important;
+  cursor:pointer !important;
+}
+
+body[data-page="support"] .ticket-pro-item.active,
+body[data-page="support"] .support-ticket-card.active,
+body[data-page="support"] .admin-ticket-card.active{
+  border-color:#ff6b00 !important;
+  box-shadow:inset 3px 0 0 #ff6b00 !important;
+  background:linear-gradient(90deg,rgba(255,107,0,.09),#17253a 24%) !important;
+}
+
+body[data-page="support"] .ticket-pro-item h3,
+body[data-page="support"] .support-ticket-card h3,
+body[data-page="support"] .admin-ticket-card h3{
+  margin:7px 0 !important;
+  font-size:15px !important;
+  line-height:1.3 !important;
+}
+
+body[data-page="support"] .ticket-pro-meta,
+body[data-page="support"] .support-ticket-meta{
+  display:flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  flex-wrap:wrap !important;
+  font-size:11px !important;
+}
+
+body[data-page="support"] .support-empty-pro,
+body[data-page="support"] .support-empty{
+  min-height:340px !important;
+  display:grid !important;
+  place-items:center !important;
+  text-align:center !important;
+  color:#8fa5bc !important;
+  padding:24px !important;
+}
+
+body[data-page="support"] .ticket-detail-pro,
+body[data-page="support"] .support-ticket-detail{
+  padding:18px !important;
+  min-width:0 !important;
+}
+
+body[data-page="support"] .ticket-detail-pro-head{
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:flex-start !important;
+  gap:14px !important;
+}
+
+body[data-page="support"] .ticket-summary-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin:14px 0 !important;
+}
+
+body[data-page="support"] .ticket-description-pro{
+  min-height:92px !important;
+  max-height:170px !important;
+  overflow:auto !important;
+  padding:14px !important;
+  border:1px solid #2d435e !important;
+  border-radius:12px !important;
+  background:#0f1a2a !important;
+}
+
+body[data-page="support"] .support-chat-pro,
+body[data-page="support"] #adminSupportChat{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  max-height:330px !important;
+  overflow:auto !important;
+  padding:8px 2px !important;
+}
+
+body[data-page="support"] .chat-pro{
+  width:auto !important;
+  max-width:78% !important;
+  padding:11px 13px !important;
+  border-radius:13px !important;
+  line-height:1.45 !important;
+}
+
+body[data-page="support"] .chat-pro.admin{
+  align-self:flex-start !important;
+}
+
+body[data-page="support"] .chat-pro.requester,
+body[data-page="support"] .chat-pro.rider,
+body[data-page="support"] .chat-pro.customer,
+body[data-page="support"] .chat-pro.seller{
+  align-self:flex-end !important;
+}
+
+body[data-page="support"] .support-reply-pro{
+  margin-top:12px !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  gap:10px !important;
+  align-items:end !important;
+}
+
+body[data-page="support"] .support-reply-pro textarea{
+  width:100% !important;
+  min-height:92px !important;
+  resize:vertical !important;
+  border:1px solid #314863 !important;
+  border-radius:12px !important;
+  background:#0e1a2a !important;
+  color:#fff !important;
+  padding:13px !important;
+}
+
+body[data-page="support"] .support-reply-pro button{
+  min-height:44px !important;
+  border:0 !important;
+  border-radius:11px !important;
+  background:#ff6b00 !important;
+  color:#fff !important;
+  font-weight:900 !important;
+  padding:0 18px !important;
+}
+
+@media(max-width:1100px){
+  body[data-page="support"] .support-workspace,
+  body[data-page="support"] .support-pro-layout,
+  body[data-page="support"] .admin-support-layout{
+    grid-template-columns:1fr !important;
+  }
+  body[data-page="support"] .ticket-list,
+  body[data-page="support"] #adminTicketList{
+    max-height:360px !important;
+  }
+}
+
+@media(max-width:760px){
+  body[data-page="support"] .support-stats,
+  body[data-page="support"] .admin-support-stats,
+  body[data-page="support"] .ticket-summary-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  body[data-page="support"] .support-panel,
+  body[data-page="support"] .support-admin-panel,
+  body[data-page="support"] .support-center{
+    padding:14px !important;
+  }
+  body[data-page="support"] .support-reply-pro{
+    grid-template-columns:1fr !important;
+  }
+}
