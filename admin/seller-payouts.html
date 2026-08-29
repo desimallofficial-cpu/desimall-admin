@@ -280,10 +280,14 @@
   <main class="admin-main">
     <header class="admin-head">
       <div>
-        <h1>Seller Payouts</h1>
-        <p>Pay only the seller balance that is financially eligible and currently pending.</p>
+        <h1 id="sellerPayoutPageTitle">Marketplace Seller Payouts</h1>
+        <p id="sellerPayoutPageHelp">Pay only financially eligible Marketplace seller balance.</p>
       </div>
       <div class="admin-actions">
+        <select id="sellerPayoutWorkspace" class="a-btn" style="min-width:170px">
+          <option value="marketplace">Marketplace Payouts</option>
+          <option value="food">Food Payouts</option>
+        </select>
         <a class="a-btn" href="finance.html"><i class="fa-solid fa-arrow-left"></i> Finance</a>
         <button class="a-btn primary" id="refreshSellerPayouts"><i class="fa-solid fa-rotate"></i> Refresh</button>
       </div>
@@ -424,7 +428,7 @@
 <div class="admin-toast" id="sellerPayoutToast"></div>
 
 <script src="../js/api.js?v=1.0.2"></script>
-<script src="../js/admin-seller-payouts.js?v=0.29.3"></script>
+<script src="../js/admin-seller-payouts.js?v=1.1.2?v=0.29.3"></script>
 <script src="../js/admin-shell.js?v=1.0.2"></script>
 </body>
 </html>
