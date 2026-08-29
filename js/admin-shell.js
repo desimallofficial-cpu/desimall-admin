@@ -37,6 +37,7 @@
       ['return-pickups.html','fa-boxes-packing','Return Pickups'],
       ['return-inspections.html','fa-clipboard-check','Return Inspection'],
       ['tez-management.html','fa-bolt','Tez Management'],
+      ['services-management.html','fa-screwdriver-wrench','Services Management'],
       ['marketplace-settings.html','fa-sliders','Marketplace Settings'],
       ['support.html','fa-headset','Support']
     ]]

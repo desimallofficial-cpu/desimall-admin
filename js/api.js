@@ -1467,6 +1467,26 @@ const DesiMallAPI = {
     );
   },
 
+
+  // =========================================================
+  // ADMIN SERVICES
+  // =========================================================
+
+  getAdminServices(token=''){
+    if(!token){try{token=JSON.parse(localStorage.getItem('desimall_admin_session')||'{}')?.token||'';}catch(_){}}
+    return this._roleRest('admin','/api/v1/admin/services',{method:'GET',token});
+  },
+
+  moderateServiceVertical(verticalId,action,token=''){
+    if(!token){try{token=JSON.parse(localStorage.getItem('desimall_admin_session')||'{}')?.token||'';}catch(_){}}
+    return this._roleRest('admin',`/api/v1/admin/services/verticals/${encodeURIComponent(verticalId)}`,{method:'PATCH',data:{Action:action},token});
+  },
+
+  updateAdminServiceProvider(providerId,data={},token=''){
+    if(!token){try{token=JSON.parse(localStorage.getItem('desimall_admin_session')||'{}')?.token||'';}catch(_){}}
+    return this._roleRest('admin',`/api/v1/admin/services/providers/${encodeURIComponent(providerId)}`,{method:'PATCH',data,token});
+  },
+
   // =========================================================
   // ADMIN — SUPABASE / RENDER DISPATCH v0.8.0
   // =========================================================
