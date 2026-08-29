@@ -9,6 +9,7 @@ init(){
  adminSupportSearch.oninput=()=>this.load();
  adminSupportStatus.onchange=()=>this.load();
  adminSupportPriority.onchange=()=>this.load();
+ adminSupportWorkspace.onchange=()=>this.load();
  document.querySelectorAll('.support-type-tabs button').forEach(b=>b.onclick=()=>{
    document.querySelectorAll('.support-type-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');this.role=b.dataset.role||'';this.load();
  });
@@ -18,7 +19,7 @@ init(){
 async load(silent=false){
  const r=await DesiMallAPI.getAdminSupport({
    search:adminSupportSearch.value,status:adminSupportStatus.value,
-   priority:adminSupportPriority.value,role:this.role
+   priority:adminSupportPriority.value,role:this.role,workspace:adminSupportWorkspace.value
  },this.token());
  if(!r.success){adminSupportLive.innerHTML='<i class="fa-solid fa-circle"></i> Offline';if(!silent)this.toast(r.message||'Tickets could not be loaded.');return;}
  adminSupportLive.innerHTML='<i class="fa-solid fa-circle"></i> Live';this.tickets=r.tickets||[];
@@ -30,11 +31,11 @@ async load(silent=false){
    if(!silent||!activelyTyping)this.open(this.selectedId,true);
  }else{this.selectedId='';}
 },
-renderList(){adminTicketList.innerHTML=this.tickets.length?this.tickets.map(t=>`<article class="ticket-item ${this.selectedId===t.TicketID?'active':''} ${t.LastReplyBy!=='Admin'&&!t.AdminSeenAt?'unread':''}" onclick="AdminSupport.open('${this.esc(t.TicketID)}')"><div class="ticket-row"><strong>${this.esc(t.TicketID)}</strong><span class="ticket-badge status-${String(t.Status).replaceAll(' ','-')}">${this.esc(t.Status)}</span></div><h3>${this.esc(t.Subject)}</h3><div class="ticket-meta"><span class="user-type">${this.esc(t.UserType)}</span><span>${this.esc(t.RequesterName||'User')}</span><span>${this.esc(t.Category)}</span><span class="ticket-badge priority-${this.esc(t.Priority)}">${this.esc(t.Priority)}</span></div></article>`).join(''):'<div class="support-empty"><i class="fa-solid fa-ticket"></i><strong>No support tickets</strong><span>Customer, Seller or Rider tickets will appear here.</span></div>';},
+renderList(){adminTicketList.innerHTML=this.tickets.length?this.tickets.map(t=>`<article class="ticket-item ${this.selectedId===t.TicketID?'active':''} ${t.LastReplyBy!=='Admin'&&!t.AdminSeenAt?'unread':''}" onclick="AdminSupport.open('${this.esc(t.TicketID)}')"><div class="ticket-row"><strong>${this.esc(t.TicketID)}</strong><span class="ticket-badge status-${String(t.Status).replaceAll(' ','-')}">${this.esc(t.Status)}</span></div><h3>${this.esc(t.Subject)}</h3><div class="ticket-meta"><span class="user-type">${this.esc(t.UserType)}</span>${t.RequesterRole==='seller'?`<span class="user-type">${this.esc((t.Workspace||'marketplace').toUpperCase())}</span>`:''}<span>${this.esc(t.RequesterName||'User')}</span><span>${this.esc(t.Category)}</span><span class="ticket-badge priority-${this.esc(t.Priority)}">${this.esc(t.Priority)}</span></div></article>`).join(''):'<div class="support-empty"><i class="fa-solid fa-ticket"></i><strong>No support tickets</strong><span>Customer, Seller or Rider tickets will appear here.</span></div>';},
 async open(id,skipSeen=false){
  this.selectedId=id;this.renderList();const t=this.tickets.find(x=>x.TicketID===id);if(!t)return;
  const wait=t.RequesterRole==='seller'?'Waiting Seller':t.RequesterRole==='rider'?'Waiting Rider':'Waiting Customer';
- adminTicketDetail.innerHTML=`<div class="ticket-detail-head"><div><h2>${this.esc(t.Subject)}</h2><div class="ticket-meta"><strong>${this.esc(t.TicketID)}</strong><span class="user-type">${this.esc(t.UserType)}</span><span>${this.esc(t.RequesterName)}</span><span>${this.esc(t.RequesterMobile)}</span><span>${this.esc(t.RequesterContext)}</span><span>${this.esc(t.Category)}</span></div></div><span class="ticket-badge status-${String(t.Status).replaceAll(' ','-')}">${this.esc(t.Status)}</span></div>
+ adminTicketDetail.innerHTML=`<div class="ticket-detail-head"><div><h2>${this.esc(t.Subject)}</h2><div class="ticket-meta"><strong>${this.esc(t.TicketID)}</strong><span class="user-type">${this.esc(t.UserType)}</span>${t.RequesterRole==='seller'?`<span class="user-type">${this.esc((t.Workspace||'marketplace').toUpperCase())}</span>`:''}<span>${this.esc(t.RequesterName)}</span><span>${this.esc(t.RequesterMobile)}</span><span>${this.esc(t.RequesterContext)}</span><span>${this.esc(t.Category)}</span></div></div><span class="ticket-badge status-${String(t.Status).replaceAll(' ','-')}">${this.esc(t.Status)}</span></div>
  <div class="ticket-description">${this.esc(t.Description)}</div>
  ${(t.RelatedOrderCode||t.RelatedReturnCode)?`<div class="ticket-meta"><span>Order: ${this.esc(t.RelatedOrderCode||'—')}</span><span>Return: ${this.esc(t.RelatedReturnCode||'—')}</span></div>`:''}
  <div class="support-chat" id="adminSupportChat">${(t.Replies||[]).map(r=>`<div class="chat-message ${r.SenderType==='Admin'?'seller':'admin'}"><strong>${this.esc(r.SenderName||r.SenderType)}</strong><div>${this.esc(r.Message)}</div>${r.AttachmentURL?`<a class="attachment-link" href="${this.esc(r.AttachmentURL)}" target="_blank">Attachment</a>`:''}<small>${this.date(r.CreatedAt)}</small></div>`).join('')}</div>

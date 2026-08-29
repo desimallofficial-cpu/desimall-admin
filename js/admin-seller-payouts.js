@@ -2,6 +2,7 @@ const AdminSellerPayouts={
   rows:[],
   history:[],
   current:null,
+  workspace:'marketplace',
 
   token(){
     try{
@@ -47,6 +48,7 @@ const AdminSellerPayouts={
     }
 
     refreshSellerPayouts.onclick=()=>this.load();
+    sellerPayoutWorkspace.onchange=()=>{this.workspace=sellerPayoutWorkspace.value;this.applyWorkspaceLabels();this.load();};
     closeSellerPay.onclick=()=>this.closePay();
     cancelSellerPay.onclick=()=>this.closePay();
     sellerPayForm.onsubmit=e=>{
@@ -58,14 +60,24 @@ const AdminSellerPayouts={
       if(e.target===sellerPayModal)this.closePay();
     });
 
+    this.applyWorkspaceLabels();
     await this.load();
+  },
+
+
+  applyWorkspaceLabels(){
+    const food=this.workspace==='food';
+    if(window.sellerPayoutPageTitle)sellerPayoutPageTitle.textContent=food?'Food Restaurant Payouts':'Marketplace Seller Payouts';
+    if(window.sellerPayoutPageHelp)sellerPayoutPageHelp.textContent=food
+      ? 'Only Food & Restaurant earnings are calculated and paid from this view.'
+      : 'Only Marketplace product earnings are calculated and paid from this view.';
   },
 
   async load(){
     sellerPayoutRows.innerHTML='<tr><td colspan="5" class="empty-state">Loading seller payouts…</td></tr>';
 
     try{
-      const r=await DesiMallAPI.getPendingSellerSettlements(this.token());
+      const r=await DesiMallAPI.getPendingSellerSettlements(this.token(),this.workspace);
 
       if(!r.success){
         throw new Error(r.message||'Could not load seller payouts.');
@@ -281,6 +293,7 @@ const AdminSellerPayouts={
       const r=await DesiMallAPI.paySellerSettlement({
         Token:this.token(),
         SellerID:this.current.SellerID,
+        Workspace:this.workspace,
         PaymentMode:mode,
         Reference:ref,
         AdminNote:paySellerNote.value.trim()

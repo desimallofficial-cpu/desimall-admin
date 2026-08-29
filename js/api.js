@@ -1487,6 +1487,19 @@ const DesiMallAPI = {
     return this._roleRest('admin',`/api/v1/admin/services/providers/${encodeURIComponent(providerId)}`,{method:'PATCH',data,token});
   },
 
+  payAdminServiceProvider(providerId,data={},token=''){
+    if(!token){try{token=JSON.parse(localStorage.getItem('desimall_admin_session')||'{}')?.token||'';}catch(_){}}
+    return this._roleRest('admin',`/api/v1/admin/services/providers/${encodeURIComponent(providerId)}/payout`,{
+      method:'POST',
+      data:{
+        PaymentMode:data.PaymentMode||'upi',
+        ReferenceNo:data.ReferenceNo||'',
+        Note:data.Note||''
+      },
+      token
+    });
+  },
+
   // =========================================================
   // ADMIN — SUPABASE / RENDER DISPATCH v0.8.0
   // =========================================================
@@ -1988,8 +2001,10 @@ const DesiMallAPI = {
     );
   },
 
-  getPendingSellerSettlements(token = '') {
-    return this._roleRest('admin', '/api/v1/admin/seller-payouts', {
+  getPendingSellerSettlements(token = '', workspace = 'marketplace') {
+    const scope=['marketplace','food'].includes(String(workspace).toLowerCase())
+      ? String(workspace).toLowerCase() : 'marketplace';
+    return this._roleRest('admin', `/api/v1/admin/seller-payouts?workspace=${encodeURIComponent(scope)}`, {
       method: 'GET',
       token
     });
@@ -2245,6 +2260,7 @@ const DesiMallAPI = {
       {
         method: 'POST',
         data: {
+          Workspace: data.Workspace || data.workspace || 'marketplace',
           PaymentMode: data.PaymentMode || data.paymentMode || '',
           Reference: data.Reference || data.reference || '',
           AdminNote: data.AdminNote || data.adminNote || ''
