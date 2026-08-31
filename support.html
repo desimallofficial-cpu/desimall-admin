@@ -1,0 +1,46 @@
+<!doctype html><html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support Center - DesiMall Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css"><link rel="stylesheet" href="../css/support.css?v=1.0.3">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css"><link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
+<style>
+.support-type-tabs{display:flex;gap:8px;flex-wrap:wrap}.support-type-tabs button{border:1px solid #34465f;background:#172538;color:#cbd5e1;border-radius:9px;padding:8px 12px;cursor:pointer}.support-type-tabs button.active{background:#ff6b00;color:#fff;border-color:#ff6b00}.user-type{display:inline-flex;padding:3px 8px;border-radius:99px;background:#253852;color:#dbeafe;font-size:11px;font-weight:800}.support-person{display:grid;gap:2px}
+</style>
+<style id="supportUiPolish0155">
+/* Visual-only support polish */
+.cs-status,.status-badge,.ticket-status,.badge.status,[class*="status"][class*="badge"]{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;min-width:0!important;height:auto!important;min-height:26px!important;
+ padding:5px 11px!important;border-radius:999px!important;line-height:1!important;
+ white-space:nowrap!important;align-self:flex-start!important;flex:0 0 auto!important;
+}
+.cs-detail-head,.ticket-detail-head,.detail-head{align-items:flex-start!important}
+.cs-reply,.reply-row,.reply-box,.ticket-reply{
+ display:flex!important;align-items:stretch!important;gap:10px!important;
+}
+.cs-reply textarea,.reply-row textarea,.reply-box textarea,.ticket-reply textarea{
+ flex:1 1 auto!important;width:auto!important;min-width:0!important;min-height:84px!important;
+ margin:0!important;resize:vertical!important;border-radius:10px!important;
+}
+.cs-reply button,.reply-row button,.reply-box button,.ticket-reply button,
+button[type="submit"].send-btn,.send-btn{
+ position:static!important;right:auto!important;bottom:auto!important;flex:0 0 auto!important;
+ align-self:stretch!important;min-width:86px!important;height:auto!important;margin:0!important;
+ border-radius:10px!important;
+}
+@media(max-width:700px){
+ .cs-reply,.reply-row,.reply-box,.ticket-reply{flex-direction:column!important}
+ .cs-reply button,.reply-row button,.reply-box button,.ticket-reply button,
+ button[type="submit"].send-btn,.send-btn{width:100%!important;min-height:46px!important}
+}
+</style>
+
+<link rel="stylesheet" href="../css/admin-support-page.css?v=1.0.4">
+</head><body data-page="support"><div class="admin-shell"><aside class="admin-side"></aside><main class="admin-main">
+<header class="admin-head"><div><h1>Support Center</h1><p>Customer, Seller aur Rider support tickets ek hi workspace me manage karein.</p></div><span class="live-pill" id="adminSupportLive"><i class="fa-solid fa-circle"></i> Live</span><button class="a-btn primary" id="refreshAdminSupport"><i class="fa-solid fa-rotate"></i> Refresh</button></header>
+<section class="stats"><article class="stat"><small>Total Tickets</small><strong id="aSupportTotal">0</strong></article><article class="stat"><small>New Messages</small><strong id="aSupportUnread">0</strong></article><article class="stat"><small>Urgent</small><strong id="aSupportUrgent">0</strong></article><article class="stat"><small>Resolved</small><strong id="aSupportResolved">0</strong></article></section>
+<section class="panel"><div class="panel-head"><div><h2>All Support Tickets</h2><div class="support-type-tabs"><button class="active" data-role="">All</button><button data-role="customer">Customers</button><button data-role="seller">Sellers</button><button data-role="rider">Riders</button></div></div><div class="admin-actions"><input id="adminSupportSearch" placeholder="Ticket, name, mobile, order or subject"><select id="adminSupportStatus"><option value="">All Statuses</option><option>Open</option><option>In Progress</option><option>Waiting Admin</option><option>Waiting Customer</option><option>Waiting Seller</option><option>Waiting Rider</option><option>Resolved</option><option>Closed</option></select><select id="adminSupportPriority"><option value="">All Priority</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select><select id="adminSupportWorkspace"><option value="">All Workspaces</option><option value="marketplace">Marketplace</option><option value="food">Food</option><option value="services">Services</option><option value="general">General</option></select></div></div>
+<div class="support-layout"><div id="adminTicketList" class="ticket-list"></div><div id="adminTicketDetail" class="panel ticket-detail-card"><div class="support-empty"><i class="fa-solid fa-comments"></i><strong>Select a ticket</strong></div></div></div></section>
+</main></div><div class="toast-admin" id="adminToast"></div>
+<script src="../js/api.js?v=1.0.3"></script><script src="../js/admin-support.js?v=1.1.2"></script><script src="../js/admin-prefetch.js"></script><script src="../js/admin-shell.js?v=1.0.2"></script></body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace Settings - DesiMall</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/admin-live.css">
+<style>
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.setting-card{background:#162235;border:1px solid #31435e;border-radius:14px;padding:16px}.setting-card label{display:grid;gap:7px;font-weight:800}.setting-card small{color:#9fb0c6;line-height:1.5}.setting-card input,.setting-card select{width:100%;background:#25344a;color:#fff;border:1px solid #415571;border-radius:9px;padding:11px}.launch-note{padding:14px;border-radius:12px;background:#14532d;color:#dcfce7;margin-bottom:18px}.formula-box{display:grid;gap:9px;padding:16px;border-radius:14px;background:#111b2a;border:1px solid #35465f}.formula-row{display:flex;justify-content:space-between;gap:12px}.formula-row.total{font-size:18px;font-weight:900;border-top:1px solid #475569;padding-top:10px}.seller-override-table input[type=number]{width:95px;background:#25344a;color:#fff;border:1px solid #415571;border-radius:8px;padding:8px}.switch-cell{display:flex;align-items:center;gap:8px}.override-actions{display:flex;gap:7px}.settings-head-actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:850px){.settings-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css"><link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
+</head>
+<body data-page="settings">
+<div class="admin-shell">
+<aside class="admin-side">
+<a class="admin-brand" href="index.html"><i class="fa-solid fa-store"></i> Desi<span>Mall</span></a>
+<nav class="admin-nav"><a href="index.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a><a href="orders.html"><i class="fa-solid fa-box"></i>Orders</a><a href="dispatch.html"><i class="fa-solid fa-truck-fast"></i>Dispatch</a><a href="returns.html"><i class="fa-solid fa-rotate-left"></i>Return Management</a><a href="inventory.html"><i class="fa-solid fa-warehouse"></i>Inventory</a><a href="products.html"><i class="fa-solid fa-box-open"></i>Product Management</a><a href="seller-management.html"><i class="fa-solid fa-shop"></i>Seller Management</a><a href="rider-management.html"><i class="fa-solid fa-motorcycle"></i>Rider Management</a><a href="tez-management.html"><i class="fa-solid fa-bolt"></i>Tez Management</a><a class="active" href="marketplace-settings.html"><i class="fa-solid fa-sliders"></i>Marketplace Settings</a><a href="finance.html"><i class="fa-solid fa-indian-rupee-sign"></i>Finance</a><a href="support.html"><i class="fa-solid fa-headset"></i>Support</a><a href="../pages/notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a><a href="../index.html" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i>Website Preview</a></nav>
+<div class="admin-side-foot">Founder &amp; Developed by Suraj Kumar</div>
+</aside>
+<main class="admin-main">
+<header class="admin-head"><div><h1>Marketplace Settings</h1><p>Control low launch commission, fees, logistics and seller-specific overrides.</p></div><div class="settings-head-actions"><button class="a-btn primary" id="saveMarketplaceSettings"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button></div></header>
+<div class="launch-note"><strong>Launch strategy:</strong> default commission 2%, new sellers 0% for 30 days, Featured and Flash Sale free.</div>
+<section class="panel">
+<div class="panel-head"><div><h2>Global pricing rules</h2><p class="muted">These values are applied server-side. Sellers cannot edit commission or fees.</p></div></div>
+<div class="settings-grid">
+<article class="setting-card"><label>Default commission (%)<input id="setDefaultCommission" type="number" min="0" max="100" step="0.1"></label><small>Normal seller commission after promotional period.</small></article>
+<article class="setting-card"><label>New seller commission (%)<input id="setNewSellerCommission" type="number" min="0" max="100" step="0.1"></label><small>Recommended launch value: 0%.</small></article>
+<article class="setting-card"><label>New seller offer days<input id="setNewSellerDays" type="number" min="0" step="1"></label><small>Recommended launch period: 30 days.</small></article>
+<article class="setting-card"><label>Processing fee (%)<input id="setProcessingPercent" type="number" min="0" max="100" step="0.1"></label><small>Estimated payment and operational fee.</small></article>
+<article class="setting-card"><label>Fixed fee per unit (₹)<input id="setProcessingFixed" type="number" min="0" step="0.01"></label><small>Small fixed operational amount.</small></article>
+<article class="setting-card"><label>Delivery charge per order (₹)<input id="setLogisticsFee" type="number" min="0" step="0.01"></label><small>Added once at checkout for the whole order, not on every product.</small></article>
+<article class="setting-card"><label>COD charge (₹)<input id="setCodCharge" type="number" min="0" step="0.01"></label><small>Keep 0 during launch if desired.</small></article>
+<article class="setting-card"><label>Settlement edits per product/day<input id="setSettlementLimit" type="number" min="1" step="1"></label><small>Prevents repeated price manipulation.</small></article>
+<article class="setting-card"><label>Featured promotion fee (₹)<input id="setFeaturedFee" type="number" min="0" step="0.01"></label><small>Launch recommendation: free.</small></article>
+<article class="setting-card"><label>Flash Sale promotion fee (₹)<input id="setFlashFee" type="number" min="0" step="0.01"></label><small>Launch recommendation: free.</small></article>
+<article class="setting-card"><label>Launch mode<select id="setLaunchMode"><option value="TRUE">Enabled</option><option value="FALSE">Disabled</option></select></label><small>Enables new-seller promotional commission.</small></article>
+</div>
+</section>
+
+<section class="panel" style="margin-top:20px">
+<div class="panel-head"><div><h2>Pricing example</h2><p class="muted">Preview how seller settlement becomes customer listing price.</p></div></div>
+<div class="settings-grid">
+<div class="setting-card"><label>Example bank settlement (₹)<input id="exampleSettlement" type="number" min="1" value="500"></label></div>
+<div class="formula-box">
+<div class="formula-row"><span>Bank settlement</span><strong id="exSettlement">₹500</strong></div>
+<div class="formula-row"><span>Commission</span><strong id="exCommission">+₹10</strong></div>
+<div class="formula-row"><span>Estimated fees</span><strong id="exFees">+₹7</strong></div>
+<div class="formula-row"><span>Seller price</span><strong id="exSellerPrice">₹517</strong></div>
+<div class="formula-row"><span>Delivery (checkout only)</span><strong id="exLogistics">+₹40 / order</strong></div>
+<div class="formula-row total"><span>Product listing price</span><strong id="exListing">₹517</strong></div>
+</div>
+</div>
+</section>
+
+<section class="panel" style="margin-top:20px">
+<div class="panel-head"><div><h2>Seller commission overrides</h2><p class="muted">Most sellers should use the marketplace default. Enable a custom rate only for special cases.</p></div></div>
+<div class="toolbar"><input id="overrideSearch" placeholder="Search seller or shop"></div>
+<div class="table-wrap"><table class="a-table seller-override-table"><thead><tr><th>Seller</th><th>Joined</th><th>Pricing rule</th><th>Custom rate</th><th>Action</th></tr></thead><tbody id="overrideBody"><tr><td colspan="5" class="empty">Loading sellers…</td></tr></tbody></table></div>
+</section>
+</main>
+</div>
+<div class="toast-admin" id="adminToast"></div>
+<script src="../js/api.js?v=1.0.2"></script><script src="../js/marketplace-settings.js"></script>
+<script src="../js/admin-prefetch.js"></script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
+</body></html>

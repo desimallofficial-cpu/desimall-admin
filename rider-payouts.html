@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rider Payouts - DesiMall</title>
+  <link rel="stylesheet" href="../css/rider.css">
+  <style>
+    body{margin:0;background:#101720;color:#fff;font-family:Segoe UI,Arial,sans-serif}
+    .wrap{width:min(1120px,calc(100% - 30px));margin:35px auto}
+    .hidden{display:none!important}
+    .login{max-width:450px;margin:60px auto;background:#19263a;border:1px solid #31445f;border-radius:18px;padding:24px}
+    .login input{width:100%;box-sizing:border-box;padding:12px;margin:7px 0 14px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
+    .pay-row{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr 1.2fr auto;gap:12px;align-items:end;padding:18px 0;border-bottom:1px solid #27384f}
+    .pay-row:last-child{border-bottom:0}
+    .pay-row small{display:block;color:#9fb0c4;margin-top:4px}
+    .pay-row label{font-size:12px;color:#9fb0c4}
+    .pay-row select,.pay-row input{width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border-radius:9px;border:1px solid #42546e;background:#101720;color:#fff}
+    .blocked{color:#ffb15c}
+    .ok{color:#6ee7a2}
+    .payout-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+    .payout-kpis article{padding:18px;border:1px solid #31445f;border-radius:14px;background:#19263a}
+    .payout-kpis span{display:block;color:#9fb0c4;font-size:12px}
+    .payout-kpis strong{display:block;margin-top:10px;font-size:28px}
+    .payout-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:16px}
+    .history-panel{border:1px solid #31445f;border-radius:14px;background:#19263a;overflow:hidden}
+    .history-head{padding:16px 18px;border-bottom:1px solid #31445f}
+    .history-head h2{margin:0;font-size:18px}
+    .history-head p{margin:5px 0 0;color:#9fb0c4;font-size:11px}
+    .history-list{max-height:560px;overflow:auto}
+    .history-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 18px;border-bottom:1px solid #27384f}
+    .history-row:last-child{border-bottom:0}
+    .history-row strong{font-size:13px}
+    .history-row small{display:block;margin-top:4px;color:#9fb0c4;font-size:10px}
+    .history-amount{color:#6ee7a2;font-size:15px;font-weight:800;white-space:nowrap}
+    .history-empty{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#9fb0c4}
+    .history-empty i{font-size:26px;color:#ff6b00}
+    @media(max-width:1050px){.payout-grid{grid-template-columns:1fr}}
+    @media(max-width:900px){.pay-row{grid-template-columns:1fr}.payout-kpis{grid-template-columns:1fr}}
+  </style>
+<link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
+</head>
+<body>
+<section id="loginBox" class="login hidden">
+  <h1>Admin Rider Payout Login</h1>
+  <form id="loginForm">
+    <input id="identifier" placeholder="Admin email or mobile" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button class="r-btn">Login</button>
+  </form>
+  <div id="loginMessage"></div>
+</section>
+
+<main id="app" class="wrap hidden">
+  <header class="r-head">
+    <div>
+      <h1>Rider Payouts</h1>
+      <p>Pay only rider earnings. COD cash stays separate.</p>
+    </div>
+    <button class="r-btn secondary" id="refreshBtn">Refresh</button>
+  </header>
+
+  <section class="payout-kpis">
+    <article>
+      <span>Total Pending Rider Payout</span>
+      <strong id="totalPending">₹0</strong>
+    </article>
+    <article>
+      <span>Total Rider Paid</span>
+      <strong id="totalPaid">₹0</strong>
+    </article>
+  </section>
+
+  <section class="payout-grid">
+    <section class="r-panel">
+      <div id="list"></div>
+    </section>
+
+    <section class="history-panel">
+      <div class="history-head">
+        <h2>Payout History</h2>
+        <p>Completed rider payments with method, reference and payment time.</p>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </section>
+</main>
+
+<script src="../js/api.js?v=1.0.2"></script>
+<script>
+const RiderPayoutAdmin={
+  key:'desimall_admin_session',
+
+  session(){
+    try{return JSON.parse(localStorage.getItem(this.key))||{}}
+    catch(_){return{}}
+  },
+
+  money(v){
+    return '₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+  },
+
+  date(v){
+    const d=new Date(v||0);
+    if(Number.isNaN(d.getTime()))return this.esc(v||'—');
+
+    return d.toLocaleString('en-IN',{
+      day:'2-digit',
+      month:'short',
+      year:'numeric',
+      hour:'2-digit',
+      minute:'2-digit'
+    });
+  },
+
+  paymentLabel(v){
+    const x=String(v||'').toLowerCase();
+    if(x==='bank_transfer')return 'Bank Transfer';
+    if(x==='upi')return 'UPI';
+    if(x==='cash')return 'Cash';
+    return v||'—';
+  },
+
+  esc(v){
+    return String(v??'').replace(/[&<>"']/g,c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  },
+
+  async init(){
+    const s=this.session();
+
+    if(!s.token&&!s.refreshToken){
+      loginBox.classList.remove('hidden');
+    }else{
+      app.classList.remove('hidden');
+      await this.load();
+    }
+
+    loginForm.onsubmit=e=>{
+      e.preventDefault();
+      this.login();
+    };
+
+    refreshBtn.onclick=()=>this.load();
+  },
+
+  async login(){
+    loginMessage.textContent='';
+
+    try{
+      const r=await DesiMallAPI.adminLogin({
+        Identifier:identifier.value.trim(),
+        Password:password.value
+      });
+
+      localStorage.setItem(this.key,JSON.stringify({
+        token:r.token,
+        refreshToken:r.refreshToken||r.session?.refresh_token||'',
+        expiresAt:r.expiresAt||r.session?.expires_at||null,
+        admin:r.admin
+      }));
+
+      loginBox.classList.add('hidden');
+      app.classList.remove('hidden');
+      await this.load();
+    }catch(error){
+      loginMessage.textContent=error?.message||'Login failed.';
+    }
+  },
+
+  async load(){
+    list.innerHTML='<div class="r-empty">Loading...</div>';
+
+    try{
+      const r=await DesiMallAPI.getAdminRiderPayouts(
+        this.session().token||''
+      );
+
+      totalPending.textContent=this.money(r.totalPending);
+      totalPaid.textContent=this.money(r.totalPaid);
+
+      const history=r.payoutHistory||[];
+
+      historyList.innerHTML=history.length
+        ? history.map(x=>`
+          <div class="history-row">
+            <div>
+              <strong>${this.esc(x.RiderName||'Rider')}</strong>
+              <small>${this.esc(x.RiderCode||'')}${x.Mobile?' · '+this.esc(x.Mobile):''}</small>
+              <small>${this.esc(this.paymentLabel(x.PaymentMethod))} · ${this.esc(x.ReferenceNo||'No reference')}</small>
+              <small>${this.date(x.PaidAt)}</small>
+              ${x.Notes?`<small>${this.esc(x.Notes)}</small>`:''}
+            </div>
+            <div class="history-amount">${this.money(x.Amount)}</div>
+          </div>
+        `).join('')
+        : `<div class="history-empty">
+            <i class="fa-solid fa-receipt"></i>
+            <strong>No payout history</strong>
+            <span>Completed rider payouts will appear here.</span>
+          </div>`;
+
+      const rows=(r.riders||[]).filter(
+        x=>Number(x.PendingPayout||0)>0||Number(x.CODToDeposit||0)>0
+      );
+
+      list.innerHTML=rows.length
+        ? rows.map(x=>`
+          <div class="pay-row">
+            <div>
+              <b>${this.esc(x.RiderName)}</b>
+              <small>${this.esc(x.RiderCode)}${x.Mobile?' · '+this.esc(x.Mobile):''}</small>
+            </div>
+
+            <div>
+              <span>Pending Payout</span>
+              <small class="ok">${this.money(x.PendingPayout)}</small>
+            </div>
+
+            <div>
+              <span>COD To Deposit</span>
+              <small class="${Number(x.CODToDeposit||0)>0?'blocked':'ok'}">
+                ${this.money(x.CODToDeposit)}
+              </small>
+            </div>
+
+            <label>
+              Payment Method
+              <select id="method-${this.esc(x.RiderID)}">
+                <option value="cash">Cash</option>
+                <option value="upi">UPI</option>
+                <option value="bank_transfer">Bank Transfer</option>
+              </select>
+            </label>
+
+            <label>
+              Reference (optional)
+              <input id="ref-${this.esc(x.RiderID)}" placeholder="UPI / bank reference">
+            </label>
+
+            ${
+              x.CanPay
+              ? `<button class="r-btn" onclick="RiderPayoutAdmin.pay('${this.esc(x.RiderID)}','${this.esc(x.RiderName)}')">Pay Rider</button>`
+              : `<button class="r-btn secondary" disabled>Deposit COD First</button>`
+            }
+          </div>
+        `).join('')
+        : '<div class="r-empty">No rider payout is pending.</div>';
+    }catch(error){
+      list.innerHTML=
+        `<div class="r-empty">${this.esc(error?.message||'Could not load rider payouts.')}</div>`;
+    }
+  },
+
+  async pay(riderId,riderName){
+    const method=document.getElementById('method-'+riderId)?.value||'cash';
+    const reference=document.getElementById('ref-'+riderId)?.value.trim()||'';
+
+    if(!confirm(`Confirm payout to ${riderName}?`)) return;
+
+    try{
+      const r=await DesiMallAPI.payRider(
+        riderId,
+        {
+          PaymentMethod:method,
+          ReferenceNo:reference
+        },
+        this.session().token||''
+      );
+
+      alert(r.message||'Rider payout completed.');
+      await this.load();
+    }catch(error){
+      alert(error?.message||'Rider payout failed.');
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded',()=>RiderPayoutAdmin.init());
+</script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
+</body>
+</html>

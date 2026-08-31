@@ -1,0 +1,33 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seller Management - DesiMall</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="../css/admin-live.css"><link rel="stylesheet" href="../css/admin-kyc-review.css"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="../css/admin-sidebar-lock.css"><link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
+</head><body data-page="sellers"><div class="admin-shell"><aside class="admin-side"><a class="admin-brand" href="index.html"><i class="fa-solid fa-store"></i> Desi<span>Mall</span></a><nav class="admin-nav"><a href="index.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a><a href="orders.html"><i class="fa-solid fa-box"></i>Orders</a><a href="dispatch.html"><i class="fa-solid fa-truck-fast"></i>Dispatch</a><a href="returns.html"><i class="fa-solid fa-rotate-left"></i>Return Management</a><a href="inventory.html"><i class="fa-solid fa-warehouse"></i>Inventory</a><a href="products.html"><i class="fa-solid fa-box-open"></i>Product Management</a><a class="active" href="seller-management.html"><i class="fa-solid fa-shop"></i>Seller Management</a><a href="rider-management.html"><i class="fa-solid fa-motorcycle"></i>Rider Management</a><a href="tez-management.html"><i class="fa-solid fa-bolt"></i>Tez Management</a><a href="marketplace-settings.html"><i class="fa-solid fa-sliders"></i>Marketplace Settings</a><a href="finance.html"><i class="fa-solid fa-indian-rupee-sign"></i>Finance</a><a href="support.html"><i class="fa-solid fa-headset"></i>Seller Support</a><a href="../pages/notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a><a href="../index.html" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i>Website Preview</a></nav><div class="admin-side-foot">Founder &amp; Developed by Suraj Kumar</div></aside><main class="admin-main">
+<header class="admin-head">
+  <div><h1>Seller KYC Review</h1><p>Review documents, approve or reject KYC, set commission and control seller access.</p></div>
+  <div class="admin-actions"><button class="a-btn primary" id="refreshSellerKyc"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+</header>
+<section class="stats kyc-stats">
+  <article class="stat"><small>Total sellers</small><strong id="sellerTotal">0</strong></article>
+  <article class="stat"><small>Awaiting KYC</small><strong id="sellerAwaiting">0</strong></article>
+  <article class="stat"><small>Submitted</small><strong id="sellerSubmitted">0</strong></article>
+  <article class="stat"><small>Approved</small><strong id="sellerApproved">0</strong></article>
+  <article class="stat"><small>Rejected</small><strong id="sellerRejected">0</strong></article>
+  <article class="stat"><small>Suspended</small><strong id="sellerSuspended">0</strong></article>
+</section>
+<section class="panel">
+  <div class="panel-head kyc-panel-head"><div><h2>Seller verification queue</h2><p class="muted">Open a seller to inspect KYC details and documents.</p></div><span id="sellerRecordCount" class="badge active">0 records</span></div>
+  <div class="toolbar kyc-toolbar">
+    <input id="sellerSearch" placeholder="Search seller, shop, mobile, PAN or GSTIN">
+    <select id="sellerKycFilter"><option value="all">All KYC statuses</option><option value="not submitted">Not Submitted</option><option value="submitted">Submitted</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+    <select id="sellerAccountFilter"><option value="all">All account statuses</option><option>Pending</option><option>Active</option><option>Rejected</option><option>Suspended</option><option>Inactive</option></select>
+  </div>
+  <div class="table-wrap"><table class="a-table kyc-table"><thead><tr><th>Seller</th><th>Business</th><th>KYC status</th><th>Documents</th><th>Pricing rule</th><th>Account</th><th>Submitted</th><th>Action</th></tr></thead><tbody id="sellersBody"><tr><td colspan="8" class="empty">Loading sellers…</td></tr></tbody></table></div>
+</section>
+<div class="modal kyc-review-modal" id="sellerModal"><div class="modal-card kyc-review-card">
+  <div class="modal-top"><div><h2 id="sellerModalTitle">Review seller KYC</h2><p id="sellerModalSubtitle" class="muted"></p></div><button class="close" data-close-modal>×</button></div>
+  <div id="sellerReviewContent"></div>
+  <div class="kyc-decision-box"><div class="form-grid"><label class="full">Review note / rejection reason<textarea id="reviewNote" rows="3" placeholder="Required when rejecting or suspending"></textarea></label></div>
+  <div class="modal-actions kyc-action-row"><button class="a-btn" data-close-modal>Close</button><button class="a-btn danger" id="rejectSellerKyc"><i class="fa-solid fa-xmark"></i> Reject KYC</button><button class="a-btn warning" id="suspendSeller"><i class="fa-solid fa-ban"></i> Suspend</button><button class="a-btn" id="reactivateSeller"><i class="fa-solid fa-rotate-left"></i> Reactivate</button><button class="a-btn primary" id="approveSellerKyc"><i class="fa-solid fa-check"></i> Approve & Activate</button></div></div>
+</div></div>
+<div class="modal document-preview-modal" id="documentPreviewModal"><div class="modal-card document-preview-card"><div class="modal-top"><h2 id="documentPreviewTitle">Document Preview</h2><button class="close" data-close-modal>×</button></div><div id="documentPreviewBody" class="document-preview-body"></div></div></div>
+</main></div><div class="toast-admin" id="adminToast"></div><script src="../js/api.js?v=1.0.2"></script><script src="../js/admin-kyc-review.js"></script><script src="../js/admin-prefetch.js"></script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
+</body></html>

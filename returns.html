@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Return Management - DesiMall</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin-live.css">
+  <link rel="stylesheet" href="../css/returns.css">
+<link rel="stylesheet" href="../css/admin-sidebar-lock.css"><link rel="stylesheet" href="../css/admin-professional.css?v=1.0.2">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-side">
+    <a class="admin-brand" href="index.html"><i class="fa-solid fa-store"></i> Desi<span>Mall</span></a>
+    <nav class="admin-nav"><a href="index.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a><a href="orders.html"><i class="fa-solid fa-box"></i>Orders</a><a href="dispatch.html"><i class="fa-solid fa-truck-fast"></i>Dispatch</a><a class="active" href="returns.html"><i class="fa-solid fa-rotate-left"></i>Return Management</a><a href="inventory.html"><i class="fa-solid fa-warehouse"></i>Inventory</a><a href="products.html"><i class="fa-solid fa-box-open"></i>Product Management</a><a href="seller-management.html"><i class="fa-solid fa-shop"></i>Seller Management</a><a href="rider-management.html"><i class="fa-solid fa-motorcycle"></i>Rider Management</a><a href="tez-management.html"><i class="fa-solid fa-bolt"></i>Tez Management</a><a href="marketplace-settings.html"><i class="fa-solid fa-sliders"></i>Marketplace Settings</a><a href="finance.html"><i class="fa-solid fa-indian-rupee-sign"></i>Finance</a><a href="support.html"><i class="fa-solid fa-headset"></i>Seller Support</a><a href="../pages/notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a><a href="../index.html" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i>Website Preview</a></nav>
+    <div class="admin-side-foot">Founder &amp; Developed by Suraj Kumar</div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-head">
+      <div>
+        <h1>Return Management</h1>
+        <p>Customer request se refund aur seller adjustment tak Completed workflow.</p>
+      </div>
+      <div class="admin-return-top-actions">
+        <span class="return-live-pill"><i class="fa-solid fa-circle"></i> Live workflow</span>
+        <button class="a-btn primary" id="refreshAdminReturns"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+    </header>
+
+    <section class="return-grid return-grid-v2">
+      <article class="return-card"><small>Total Requests</small><strong id="arTotal">0</strong></article>
+      <article class="return-card"><small>New Reviews</small><strong id="arNew">0</strong></article>
+      <article class="return-card"><small>Approved</small><strong id="arApproved">0</strong></article>
+      <article class="return-card"><small>Reverse Pickup</small><strong id="arPickup">0</strong></article>
+      <article class="return-card"><small>Inspection Pending</small><strong id="arInspection">0</strong></article>
+      <article class="return-card"><small>Refund Pending</small><strong id="arRefund">0</strong></article>
+      <article class="return-card"><small>Completed</small><strong id="arCompleted">0</strong></article>
+    </section>
+
+    <section class="panel return-admin-panel">
+      <div class="panel-head return-admin-toolbar">
+        <div>
+          <h2>Return Requests</h2>
+          <p>Search by return ID, order, customer, seller, or product.</p>
+        </div>
+        <div class="admin-actions">
+          <input id="adminReturnSearch" placeholder="Search return, order, customer, or seller">
+          <select id="adminReturnStatus">
+            <option value="">All Statuses</option>
+            <option>Requested</option><option>Seller Accepted</option><option>Seller Rejected</option>
+            <option>Approved</option><option>Rejected</option><option>Pickup Assigned</option>
+            <option>Picked Up</option><option>Received</option><option>Inspection Passed</option>
+            <option>Inspection Failed</option><option>Refund Processing</option><option>Refund Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="return-layout admin-return-layout-v2">
+        <div id="adminReturnList" class="return-list"></div>
+        <div id="adminReturnDetail" class="return-detail admin-return-detail-v2">
+          <div class="support-empty"><i class="fa-solid fa-rotate-left"></i><strong>Select a return request</strong><span>Open a request from the list.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="return-action-modal" id="returnActionModal" aria-hidden="true">
+  <div class="return-action-dialog">
+    <button class="return-modal-close" id="returnModalClose"><i class="fa-solid fa-xmark"></i></button>
+    <div id="returnModalContent"></div>
+  </div>
+</div>
+
+<div class="toast-admin" id="adminToast"></div>
+<script src="../js/api.js?v=1.0.2"></script>
+<script src="../js/admin-returns.js"></script>
+<script src="../js/admin-prefetch.js"></script>
+<script src="../js/admin-shell.js?v=1.0.2"></script>
+</body>
+</html>
