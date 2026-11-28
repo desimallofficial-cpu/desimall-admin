@@ -15,6 +15,7 @@
     ['Overview', [
       ['index.html','fa-chart-line','Dashboard'],
       ['orders.html','fa-box','Orders'],
+      ['reports.html','fa-clipboard-list','Reports & Audit Logs'],
       ['dispatch.html','fa-truck-fast','Dispatch'],
       ['returns.html','fa-rotate-left','Returns']
     ]],
