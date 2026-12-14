@@ -22,6 +22,7 @@
     ['Catalog', [
       ['products.html','fa-box-open','Products'],
       ['reviews.html','fa-star','Ratings & Reviews'],
+      ['category-specifications.html','fa-list-check','Category Specifications'],
       ['inventory.html','fa-warehouse','Inventory']
     ]],
     ['Partners', [
